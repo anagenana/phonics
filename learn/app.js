@@ -77,7 +77,7 @@ function roomCard(c){
 function gameEntry(s,featured=false,inClass=false){
  const score=featured?null:result(s);
  const hasPostProfile=featured&&sync&&(s?s.p:data.classes.some(c=>c.phonics&&sync.profile(c.id)));
- const cap=featured?(inClass?'听音选字母 · 10 关':hasPostProfile?'听音选字母 · 选班提交':'听音选字母 · 游客练习'):s.c.id+' · '+(!inClass?(s.p?sync.localLabel(s.p):'游客练习'):score!==null?'最佳 '+score+'/'+s.l.game.items.length:s.l.game.items.length+' 题');
+ const cap=featured?(inClass?'听音选字母 · 10 关':hasPostProfile?'听音选字母 · 选班提交':'听音选字母 · 游客不提交'):s.c.id+' · '+(!inClass?(s.p?sync.localLabel(s.p):'游客不提交'):score!==null?'最佳 '+score+'/'+s.l.game.items.length:s.l.game.items.length+' 题');
  const title=featured?'森林拼读邮局':s.l.game.title;
  const startTag=featured?(hasPostProfile?'<a href="../#yiqi" data-sync="post"':'<a href="../"'):`<button data-act="play" data-id="${s.c.id}" data-week="${s.w}"`;
  return `${startTag} class="gamecard ${featured?'featured':''} ${inClass?'inline':''}">
@@ -139,7 +139,7 @@ function classView(s){
  <div class="track"><i id="fill"></i></div>
  ${l.kind==='建议复习'?'<p class="optional">以下内容供自主复习，可按需选做。</p>':''}
  <div class="tasklist">${l.tasks.map(([t,d],i)=>`<label class="item"><input type="checkbox" data-task="${i}" ${getDone(s).includes(i)?'checked':''}><span class="tick">${ic('check',18)}</span><span><b>${esc(t)}</b><span class="taskdesc">${esc(d)}</span></span></label>`).join('')}</div>
- <p class="privacy">${ic('info',15)} ${persist?(s.p?'此处显示本机进度。老师能看到已提交的记录。':'游客进度只保存在当前浏览器。'):'当前浏览器只能临时记录进度。'}</p></section>
+ <p class="privacy">${ic('info',15)} ${persist?(s.p?'此处显示本机进度。老师能看到已提交的记录。':'未登记的游客练习不向老师提交。'):'当前浏览器只能临时记录进度。'}</p></section>
  <aside class="shelf panel"><h2>${ic('game',24)} 互动游戏</h2>${gameEntry(s,false,true)}${c.phonics?gameEntry(null,true,true):''}<a class="more" data-route href="${gamesURL}">去游戏乐园 ${ic('right',16)}</a></aside></div>`}
  </section>`;
  if(l)refreshMeter();
@@ -165,7 +165,8 @@ function go(url){history.pushState(null,'',url);route();}
 window.addEventListener('popstate',()=>{closeDialog();route();});
 document.addEventListener('change',e=>{
  if(e.target.matches('[data-task]')&&chosen){
-  if(sync&&!sync.matching(chosen)){route(false);toast('学习码已切换，请重新确认。');return;}
+  if(sync&&!sync.askGuest()){e.target.checked=!e.target.checked;return;}
+  if(sync&&!sync.matching(chosen)){route(false);toast('孩子已切换，请重新确认。');return;}
   const next=[...document.querySelectorAll('[data-task]:checked')].map(x=>+x.dataset.task);
   write('done-'+keyOf(chosen),next);refreshMeter();
   sync?.record(chosen,'task',[+e.target.dataset.task,Number(e.target.checked)]);
@@ -180,7 +181,7 @@ function shuffle(arr) {
 }
 function startRound(s,missed){
  if(!s?.l)return;
- if(sync&&!sync.matching(s)){route(false);toast('学习码已切换，请重新选择。');return;}
+ if(sync&&!sync.matching(s)){route(false);toast('孩子已切换，请重新选择。');return;}
  if(!missed){history.pushState({playing:true},'',location.href);}
  const ids=missed||s.l.game.items.map((_,i)=>i);
  round={s,ids,i:0,wrong:[],answers:[],retry:!!missed,locked:false};
@@ -188,7 +189,7 @@ function startRound(s,missed){
 }
 function showQuestion(){
  const r=round,g=r.s.l.game,step=r.i+1;
- if(sync&&!sync.matching(r.s)){route(false);toast('学习码已切换，已退出本轮。');return;}
+ if(sync&&!sync.matching(r.s)){route(false);toast('孩子已切换，已退出本轮。');return;}
  const item=g.items[r.ids[r.i]];
  const finish=!item;
  r.locked=false;
@@ -198,7 +199,7 @@ function showQuestion(){
  const message=correct===total?(r.retry?'错题都学会了！':'全部答对啦！'):correct?'继续加油！':'再试一次吧！';
  document.title=g.title+' · 易启阅读';
  el.innerHTML=`<section class="quiz">
- <div class="tools"><button data-act="leave" class="return">${ic('back',18)} ${chosen?'回班级':'回游戏乐园'}</button><span>${r.s.c.id} · ${r.s.p?'码尾 '+r.s.p.code.slice(-4):'游客'} · ${r.retry?'错题再练':lastText(r.s)+'练习'}</span></div>
+ <div class="tools"><button data-act="leave" class="return">${ic('back',18)} ${chosen?'回班级':'回游戏乐园'}</button><span>${r.s.c.id} · ${r.s.p?sync.localLabel(r.s.p):'游客未提交'} · ${r.retry?'错题再练':lastText(r.s)+'练习'}</span></div>
  <div class="quizbox panel">
  <div class="quiztop">${avatar(r.s.c.avatar)}<h1>${esc(g.title)}</h1><span>${Math.min(step,total)} / ${total}</span></div>
  <div class="segments">${r.ids.map((id,i)=>`<i class="${i<r.i?(r.wrong.includes(id)?'wrong':'ok'):i===r.i?'now':''}"></i>`).join('')}</div>
@@ -215,7 +216,7 @@ function showQuestion(){
 function answer(btn){
  const r=round;
  if(!r||r.locked||r.i>=r.ids.length)return;
- if(sync&&!sync.matching(r.s)){route(false);toast('学习码已切换，已退出本轮。');return;}
+ if(sync&&!sync.matching(r.s)){route(false);toast('孩子已切换，已退出本轮。');return;}
  r.locked=true;
  const index=r.ids[r.i],item=r.s.l.game.items[index],correct=btn.dataset.x==='1';
  document.querySelectorAll('.choice').forEach(b=>{
@@ -253,8 +254,8 @@ function help(){
  openDialog(`<h2 id="modal-title">学习站怎么用？</h2>
  <div class="tips"><b>找到自己的班级</b><p>输入班号，例如 029，点亮卡片上的星星。下次从「我的收藏」进入。</p>
  <b>查看每周任务</b><p>按北京时间周一至周日显示。学习内容由老师发布，往期可在班级页的日期栏切换。视频、学习册请用老师已发的材料。</p>
- <b>完成练习</b><p>学完一项点一下圆圈。小游戏答完可再练错题。有声游戏请打开媒体音量，绑定后玩完请点「回班级交成绩」。</p>
- <b>使用学习码</b><p>游客进度只保存在本机。监护人在班级页同意绑定后，新的任务勾选和每轮答题将自动提交给老师。共用设备请先核对班级、本机昵称和码尾，换人请点「切换或退出」。</p>
+ <b>完成练习</b><p>学完一项点一下圆圈。小游戏答完可再练错题。有声游戏请打开媒体音量，登记后，完整一轮会自动提交，网络不通时请回班级重试。</p>
+ <b>自动提交</b><p>选班后，监护人填写课堂英文名并勾选同意。新增任务勾选和每轮答题会自动交给老师，过去的游客记录不会补传。共用设备请先核对孩子的英文名，换人请点「切换或退出」。同名孩子请分别使用不同昵称。更换设备或清除缓存会产生新的记录。</p>
  <b>网络不通时</b><p>待补交的记录保留在本机。联网重试，或把微信回执单独发给老师。清除浏览器数据可能导致待补交记录丢失。</p></div>`);
 }
 async function copyLink(url){
@@ -278,6 +279,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',e=>{
  if(e.target===modal){closeDialog();return;}
+ if(e.target.closest('a.featured')&&chosen&&sync&&!sync.askGuest()){e.preventDefault();return;}
  const a=e.target.closest('[data-route]');
  if(a&&data&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
   e.preventDefault();
@@ -302,7 +304,7 @@ document.addEventListener('click',e=>{
    if(persist)toast(stars.includes(id)?id+' 已加入我的收藏':'已取消收藏 '+id);
    break;
   }
-  case 'play':startRound(edition(data.classes.find(c=>c.id===id),w));break;
+  case 'play':if(sync&&!sync.askGuest())break;startRound(edition(data.classes.find(c=>c.id===id),w));break;
   case 'answer':answer(b);break;
   case 'next':if(round?.locked){round.i++;showQuestion();}break;
   case 'restart':if(round){const s=round.s;round={s,ids:s.l.game.items.map((_,i)=>i),i:0,wrong:[],answers:[],locked:false,retry:false};showQuestion();}break;
@@ -317,7 +319,7 @@ document.addEventListener('click',e=>{
  }
 });
 let loadedAt=0;
-const statusBox=document.getElementById('network-note');
+const statusBox=$('#network-note');
 function showStale(on){
  if(statusBox)statusBox.hidden=!on;
 }
@@ -326,7 +328,13 @@ function startLessons(value){
  const before=data,first=!data;
  if(!round&&(first||monday()!==week||JSON.stringify(data)!==JSON.stringify(value))){
   data=value;week=monday();
-  try{route(first);if(first)sync?.resume();}
+  const draft=$('#learner-name');
+  const saved=draft?{value:draft.value,consent:$('#consent').checked,focused:draft===document.activeElement}:null;
+  try{
+   route(first);if(first)sync?.resume();
+   const input=$('#learner-name');
+   if(input&&saved){input.value=saved.value;$('#consent').checked=saved.consent;if(saved.focused)input.focus();}
+  }
   catch(e){data=before;if(before)route(false);throw e;}
  }
 }

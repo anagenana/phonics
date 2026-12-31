@@ -343,6 +343,39 @@ function classContext(){
 }
 const ctx=classContext(),firstAnswers=new Map();
 let postSaved=false;
+let soundStatus="", latestRound="";
+async function sendClassRound(id,at,answers){
+  const out=$("classMessage");
+  const score=answers.filter(([word,v])=>word[1]===v).length;
+  const update=(t)=>{if(latestRound===id){soundStatus="首次选对 "+score+" / "+BANK.length+" 个词（含提示）。"+t;out.textContent=soundStatus;}};
+  latestRound=id;
+  update("正在自动提交…");
+  let timer;
+  try{
+    const root="yiqi:submit:",p=JSON.parse(localStorage.getItem(root+"active:"+ctx.c));
+    if(!p||p.scope!==ctx.scope||p.c!==ctx.c||![1,2].includes(p.consent)){
+      update("孩子已切换，请用原来的英文名回班级补交。");return;
+    }
+    const ev={id,at,c:ctx.c,w:ctx.w,v:ctx.v,k:"post",a:answers};
+    const key=root+"pending:"+p.c+":"+p.scope+":"+id,accepted=root+"accepted:"+p.c+":"+p.scope;
+    localStorage.setItem(key,JSON.stringify(ev));
+    sessionStorage.removeItem("yiqi:post:"+id);
+    const payload={c:p.c,events:[ev]};
+    if(p.consent===2){
+      payload.token=p.token;payload.consent=2;
+      if(!localStorage.getItem(accepted))payload.alias=p.alias;
+    }else payload.code=p.code;
+    const ctl=new AbortController();
+    timer=setTimeout(()=>ctl.abort(),8500);
+    const r=await fetch("https://yiqi-submit.scentedpaper128.chatgpt.site/api/submit",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",mode:"cors",keepalive:true,signal:ctl.signal,body:JSON.stringify(payload)});
+    if(!r.ok||!(await r.json()).ok)throw Error("retry");
+    localStorage.removeItem(key);
+    if(p.consent===2)localStorage.setItem(accepted,"1");
+    localStorage.setItem(root+"sent:"+p.c+":"+p.scope+":"+ctx.w+":"+ctx.v,String(Date.now()));
+    update("成绩已提交。");
+  }catch{update("已暂存，请回班级重试或复制微信回执。");}
+  finally{clearTimeout(timer);}
+}
 function finishClassRound(){
   if(location.hash!=="#yiqi")return;
   const link=$("backToClass"),msg=$("classMessage");
@@ -361,7 +394,9 @@ function finishClassRound(){
     if(state.pos===BANK.length&&answers.length===BANK.length){
       try{
         const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");
-        sessionStorage.setItem("yiqi:post:"+id,JSON.stringify({ctx,at:Date.now(),id,answers}));
+        const at=Date.now();
+        sessionStorage.setItem("yiqi:post:"+id,JSON.stringify({ctx,at,id,answers}));
+        sendClassRound(id,at,answers);
         postSaved=true;
       }catch{}
     }
@@ -370,10 +405,8 @@ function finishClassRound(){
     msg.textContent="这轮成绩未能保存，尚未提交。请截图保留成绩。";
     return;
   }
-  link.textContent="回班级交成绩";
-  const right=Array.from(firstAnswers).filter(([word,v])=>word[1]===v).length;
-  msg.textContent=state.review?"重练不重复计分。回班级提交上一整轮的成绩。":
-    "首次选对 "+right+" / "+BANK.length+" 个词（含提示）。请回班级提交。";
+  link.textContent="回到班级";
+  msg.textContent=(state.review?"重练不重复计分。":"")+soundStatus;
 }
 const current=()=>state.queue[state.pos];
 let audioSeq=0,activeMini,queuedTrack;
