@@ -65,12 +65,65 @@ function navbar(){
 }
 
 const lastText=s=>s.w===week?'本周':dates(s.w);
+// Read the same public list for every family, without sending the selected class,
+// the learner, or any task data. The bundled catalog works even when this fails.
+const nameFeed='https://yiqi-submit.scentedpaper128.chatgpt.site/api/classes';
+const labelsKey='yiqi:catalog:titles:1';
+function safeLabels(raw){
+ const out=Object.create(null);
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
+ for(const id of Object.keys(raw)){
+  const label=raw[id];
+  if(/^[A-Z][A-Z0-9]{1,11}$/.test(id)&&typeof label==='string'&&label.trim()&&label.length<=48&&!/[<>\x00-\x1F\x7F]/.test(label))out[id]=label;
+ }
+ return out;
+}
+let classLabels=safeLabels(null),readingNames=false;
+try{classLabels=safeLabels(JSON.parse(localStorage.getItem(labelsKey)));}catch{}
+const courseName=c=>classLabels[c.id]||c.name;
+function acceptPublicNames(raw){
+ if(!raw?.names||typeof raw.names!=='object'||Array.isArray(raw.names))return;
+ const next=safeLabels(raw.names),saved=JSON.stringify(next);
+ if(saved===JSON.stringify(classLabels))return;
+ classLabels=next;
+ try{localStorage.setItem(labelsKey,saved);}catch{}
+ if(!data||round)return;
+ // Update just the text. Keep a parent's half-filled form and any open card.
+ if(chosen){
+  const c=chosen.c,name=courseName(c),show=$('.banner .course');
+  if(show)show.textContent=c.id+' · '+name;
+  document.title=c.id+' '+name+' · 易启阅读';
+ }else if($('#cards'))renderCards();
+}
+async function refreshPublicNames(){
+ if(readingNames||document.hidden||round)return;
+ readingNames=true;
+ let timer;
+ try{
+  if(window.fetch&&window.AbortController){
+   const ctl=new AbortController();
+   timer=setTimeout(()=>ctl.abort(),7200);
+   const response=await fetch(nameFeed,{method:'GET',cache:'no-store',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctl.signal});
+   if(response.ok)acceptPublicNames(await response.json());
+  }else{
+   const raw=await new Promise((resolve,reject)=>{
+    const req=new XMLHttpRequest();
+    req.open('GET',nameFeed,true);req.timeout=7200;
+    req.onerror=req.ontimeout=req.onabort=reject;
+    req.onload=()=>{try{if(req.status!==200)reject();else resolve(JSON.parse(req.responseText));}catch{reject();}};
+    req.send();
+   });
+   acceptPublicNames(raw);
+  }
+ }catch{}finally{clearTimeout(timer);readingNames=false;}
+}
+
 function roomCard(c){
  const s=edition(c);
  const {l,w}=s,done=l?getDone(s).length:0;
  return `<article class="room">
  <a class="entry" data-route href="${link(c)}">
- <div class="row">${avatar(c.avatar)}<div class="descr"><div class="code">${c.id} <span>${esc(c.name)}</span></div><div class="topic">${l?esc(l.title):'等待发布'}</div></div></div>
+ <div class="row">${avatar(c.avatar)}<div class="descr"><div class="code">${c.id} <span>${esc(courseName(c))}</span></div><div class="topic">${l?esc(l.title):'等待发布'}</div></div></div>
  <div class="summary">${l?`<span>${ic('list',16)} ${w===week?(done?done+'/':'')+l.tasks.length+' 项'+(l.kind==='建议复习'?'复习':'任务'):'往期复习'}</span><span>${ic('game',17)} ${c.phonics?2:1} 个游戏</span>`:'暂无本周任务'}<strong>进入 ${ic('arrow',15)}</strong></div>
  </a>${starButton(c)}</article>`;
 }
@@ -109,7 +162,7 @@ function renderCards(){
  const list=data.classes.filter(c=>{
   const {l}=edition(c);
   if((saved&&!stars.includes(c.id))||(filter!=='全部'&&filter!==c.group)||(mode&&!l))return false;
-  return match([c.id,c.name,c.group,l?.title,l?.game.title,c.id==='ES'?'西语 español 西班牙语':'',c.phonics?'自然拼读 短元音 phonics':l?.review?.soundGroups?'青蛙 自然拼读 ow ea ear phonics 数学 frog life cycle':l?.review?.phonics?'自然拼读 ea phonics':'',c.group==='阅读'?l?.tasks.map(p=>p.join(' ')).join(' '):''].join(' '));
+  return match([c.id,courseName(c),c.group,l?.title,l?.game.title,c.id==='ES'?'西语 español 西班牙语':'',c.phonics?'自然拼读 短元音 phonics':l?.review?.soundGroups?'青蛙 自然拼读 ow ea ear phonics 数学 frog life cycle':l?.review?.phonics?'自然拼读 ea phonics':'',c.group==='阅读'?l?.tasks.map(p=>p.join(' ')).join(' '):''].join(' '));
  }).sort((a,b)=>Number(stars.includes(b.id))-Number(stars.includes(a.id)));
  const special=list.filter(c=>c.special);
  const normal=list.filter(c=>!c.special);
@@ -374,12 +427,12 @@ function stageResults(g,r){
 
 function classView(s){
  const {c,l,w,all}=s;
- document.title=c.id+' '+c.name+' · 易启阅读';
+ document.title=c.id+' '+courseName(c)+' · 易启阅读';
  const current=w===week;
  const picker=all.length>1?`<label class="picker">${ic('calendar',16)}<select id="picker" aria-label="切换学习周">${all.map(d=>`<option value="${d}" ${w===d?'selected':''}>${d===week?'本周 · ':d.slice(0,4)+'年 '}${dates(d)}</option>`).join('')}</select>${ic('down',16)}</label>`:w?`<span class="period">${ic('calendar',17)} ${current?'本周 · ':w.slice(0,4)+'年 '}${dates(w)}</span>`:'';
  el.innerHTML=`<section class="inside">
  <div class="tools"><a href="./" data-route class="return">${ic('back',19)} 切换班级</a><div class="right">${starButton(c)}<button data-act="copy" class="shareclass">${ic('copy',16)} 复制班级链接</button></div></div>
- <div class="banner">${avatar(c.avatar)}<div><span class="course">${c.id} · ${esc(c.name)}</span><h1>${l?esc(l.title):'暂未发布'}</h1>${picker}</div></div>
+ <div class="banner">${avatar(c.avatar)}<div><span class="course">${c.id} · ${esc(courseName(c))}</span><h1>${l?esc(l.title):'暂未发布'}</h1>${picker}</div></div>
  ${sync?sync.panel(s):'<div class="note">在线提交暂不可用，请刷新页面后再试。当前仅支持游客练习。</div>'}
  ${!l?'<div class="note">本班还没有发布学习内容。</div>':`
  ${!current?`<p class="note">${all.includes(week)?'正在查看往期内容。<a href="'+link(c)+'" data-route>回到本周</a>':'本周内容还未发布，可以先复习最近一期。'}</p>`:''}
@@ -593,7 +646,7 @@ function startLessons(value){
  }
 }
 function readLessons(){
- const url='./weekly.json?catalog=20261231b&t='+Math.floor(Date.now()/300000);
+ const url='./weekly.json?catalog=20261231c&t='+Math.floor(Date.now()/300000);
  if(window.fetch)return fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('weekly');return r.json();});
  return new Promise((resolve,reject)=>{
   const req=new XMLHttpRequest();req.open('GET',url,true);req.timeout=7000;
@@ -621,3 +674,8 @@ try{
  if(seed)startLessons(JSON.parse(seed.textContent));
 }catch{}
 loadData();
+
+refreshPublicNames();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPublicNames();});
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshPublicNames();});
+window.addEventListener('online',refreshPublicNames);
