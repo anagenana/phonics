@@ -109,7 +109,7 @@ function renderCards(){
  const list=data.classes.filter(c=>{
   const {l}=edition(c);
   if((saved&&!stars.includes(c.id))||(filter!=='全部'&&filter!==c.group)||(mode&&!l))return false;
-  return match([c.id,c.name,c.group,l?.title,l?.game.title,c.id==='ES'?'西语 español 西班牙语':'',c.phonics?'自然拼读 短元音 phonics':'',c.group==='阅读'?l?.tasks.flat().join(' '):''].join(' '));
+  return match([c.id,c.name,c.group,l?.title,l?.game.title,c.id==='ES'?'西语 español 西班牙语':'',c.phonics?'自然拼读 短元音 phonics':'',c.group==='阅读'?l?.tasks.map(p=>p.join(' ')).join(' '):''].join(' '));
  }).sort((a,b)=>Number(stars.includes(b.id))-Number(stars.includes(a.id)));
  const special=list.filter(c=>c.special);
  const normal=list.filter(c=>!c.special);
@@ -317,23 +317,45 @@ document.addEventListener('click',e=>{
  }
 });
 let loadedAt=0;
+const statusBox=document.getElementById('network-note');
+function showStale(on){
+ if(statusBox)statusBox.hidden=!on;
+}
+function startLessons(value){
+ if(!value?.weeks||!Array.isArray(value.classes)||!value.classes.length)throw Error('invalid');
+ const before=data,first=!data;
+ if(!round&&(first||monday()!==week||JSON.stringify(data)!==JSON.stringify(value))){
+  data=value;week=monday();
+  try{route(first);if(first)sync?.resume();}
+  catch(e){data=before;if(before)route(false);throw e;}
+ }
+}
+function readLessons(){
+ const url='./weekly.json?t='+Math.floor(Date.now()/300000);
+ if(window.fetch)return fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('weekly');return r.json();});
+ return new Promise((resolve,reject)=>{
+  const req=new XMLHttpRequest();req.open('GET',url,true);req.timeout=7000;
+  req.onload=()=>{try{if(req.status!==200)throw Error('weekly');resolve(JSON.parse(req.responseText))}catch(e){reject(e)}};
+  req.onerror=req.ontimeout=reject;req.send();
+ });
+}
 async function loadData(){
  if(live||round)return;
  live=true;
+ let timer;
  try{
-  const res=await fetch('./weekly.json?t='+Math.floor(Date.now()/300000),{cache:'no-store'});
-  if(!res.ok)throw Error('weekly');
-  const next=await res.json(),first=!data;
-  if(!next.classes||!next.weeks)throw Error('invalid');
-  loadedAt=Date.now();
-  if(!round&&(first||monday()!==week||JSON.stringify(data)!==JSON.stringify(next))){
-   data=next;week=monday();route(first);
-   if(first)sync?.resume();
-  }
+  const next=await Promise.race([readLessons(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),7500);})]);
+  if(!round){startLessons(next);loadedAt=Date.now();showStale(false);}
  }catch{
-  if(!data)el.innerHTML='<div class="empty"><h2>暂时没能载入班级</h2><p>请检查网络，再试一次。</p><button data-act="reload" class="btn">重新加载</button></div>';
- }finally{live=false;}
+  showStale(true);
+  if(!data)el.innerHTML='<div class="empty"><h2>暂时没能载入班级</h2><p>请检查网络，或用手机浏览器重新打开。</p><button data-act="reload" class="btn">重新加载</button></div>';
+ }finally{clearTimeout(timer);live=false;}
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(Date.now()-loadedAt>300000||week!==monday()))loadData();});
 window.addEventListener('pageshow',event=>{if(event.persisted)loadData();});
+window.addEventListener('online',()=>loadData());
+try{
+ const seed=document.getElementById('published-lessons');
+ if(seed)startLessons(JSON.parse(seed.textContent));
+}catch{}
 loadData();

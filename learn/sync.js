@@ -33,7 +33,7 @@ window.YQSync = (() => {
   if(!hash.has('join'))return;
   const code=clean(hash.get('join'));
   const c=(new URLSearchParams(location.search).get('c')||'').toUpperCase();
-  history.replaceState(null,'',location.pathname+location.search);
+  try{history.replaceState(null,'',location.pathname+location.search);}catch{location.hash='';}
   if(c)invite={c,code:valid(code)?code:''};
  }
  consume();
@@ -64,6 +64,22 @@ window.YQSync = (() => {
   setPending(p,e);flush(p);refresh();
  }
  async function post(body){
+  if(!window.AbortController||!window.fetch){
+   return new Promise(resolve=>{
+    try{
+     const req=new XMLHttpRequest();req.open('POST',api,true);req.timeout=8500;
+     req.setRequestHeader('Content-Type','text/plain;charset=UTF-8');
+     req.onerror=req.ontimeout=req.onabort=()=>resolve('offline');
+     req.onload=()=>{try{
+      const out=JSON.parse(req.responseText);
+      if(req.status===200&&out?.ok)resolve('ok');
+      else if(req.status>=400&&req.status<500&&req.status!==429&&out?.ok===false)resolve('error');
+      else resolve('offline');
+     }catch{resolve('offline')}};
+     req.send(JSON.stringify(body));
+    }catch{resolve('offline');}
+   });
+  }
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),8500);
   try{
    const response=await fetch(api,{method:'POST',mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
@@ -172,7 +188,7 @@ window.YQSync = (() => {
    const code=clean(input.value);
    if(!valid(code)){msg.textContent='请核对 16 位学习码，注意不含 I、O、0 或 1。';return;}
    if(!consent.checked){msg.textContent='请监护人阅读并勾选同意后再绑定。';return;}
-   if(!window.crypto?.getRandomValues||!window.AbortController){msg.textContent='当前浏览器版本较旧，请升级后再试。';return;}
+   if(!window.crypto?.getRandomValues){msg.textContent='当前浏览器版本较旧，请升级后再试。';return;}
    try{
     input.disabled=consent.disabled=offline.disabled=confirm.disabled=true;
     msg.textContent=deferred?'正在保存…':'正在验证学习码…';

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfaf3">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="易启阅读每周学习站。选择班级，查看每周学习任务，玩英语和西班牙语互动游戏。">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>易启阅读 · 每周学习站</title>
+  <link rel="icon" href="yiqi.jpg">
+  <style>/*YQ_INLINE_STYLE*/</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="./" data-route><img src="yiqi.jpg" width="46" height="55" alt="易启阅读原版标志"><span>易启阅读<small>YIQI READING</small></span></a>
+  <nav id="nav" aria-label="学习站导航"></nav>
+  <button id="share" data-act="qr" aria-label="分享学习站二维码" title="分享学习站"></button>
+</div></header>
+<div class="wrap" id="network-note" hidden><div class="note">暂时没能检查更新，已打开随网页保存的课程。<button type="button" data-act="reload" style="text-decoration:underline">重试</button></div></div>
+<main id="main" class="wrap"><p class="loading">正在打开每周学习站…</p><div id="boot-tip" hidden class="empty">如果页面没有打开，请用手机系统浏览器访问。<br><a href="https://anagenana.github.io/phonics/learn/">https://anagenana.github.io/phonics/learn/</a></div>
+<noscript>请开启 JavaScript 后再打开学习站。</noscript></main>
+<footer class="wrap" id="foot"></footer>
+<div id="modal" hidden><section role="dialog" aria-modal="true" aria-labelledby="modal-title" id="dialog"></section></div>
+<div role="status" aria-live="polite" id="toast"></div>
+<script>setTimeout(function(){var el=document.getElementById("boot-tip");if(el)el.hidden=false;},5000);</script>
+<script type="application/json" id="published-lessons">__YQ_LESSONS__</script>
+<script>/*YQ_INLINE_JS*/</script>
+</body>
+</html>
