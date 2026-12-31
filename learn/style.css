@@ -46,3 +46,46 @@ footer.wrap{margin-top:46px;padding:22px 0 calc(28px + env(safe-area-inset-botto
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:790px){.gamecard.inline .gameline{font-size:0}.gamecard.inline .gameline strong{font-size:14px}}
 @media(max-width:420px){.gamecard.inline .gameline strong{font-size:13px}}
+
+/* Class-specific learner status, shared-device switcher, and private receipts. */
+.learner,.sync-label,.sync-actions,.receipt-actions,.codebox,.consent{display:flex;align-items:center}
+.learner{gap:12px 18px;flex-wrap:wrap;padding:14px 20px;margin-top:16px;background:#f3f8ef;border:1px solid #d9e6d7;border-radius:17px;justify-content:space-between}
+.sync-label{gap:11px;color:var(--dark);flex:1 1 210px}
+.sync-label b,.sync-label small{display:block;line-height:1.45}
+.sync-label b{font-size:16px}
+.sync-label small,.sync-form small{font-size:14px;color:#506b5d;margin-top:3px}
+.sync-label.hold,.hold small,#dialog .hold,#bind-message{color:#8a4c20}
+.sync-actions,.receipt-actions{gap:6px 14px;flex-wrap:wrap;justify-content:flex-end}
+.sync-action,.sync-link{display:inline-flex;align-items:center;font-size:14px;min-height:40px;font-weight:650;color:var(--green);white-space:nowrap}
+.sync-action{background:var(--green);color:white;padding:7px 16px;border-radius:24px}
+.sync-action:active,.sync-form .btn:active{filter:brightness(.92)}
+#dialog:has(.sync-form){width:min(435px,100%)}
+.sync-form{text-align:left;font-size:16px}
+.sync-form .btn{display:flex;width:100%;margin:12px 0}
+.sync-form .btn[disabled]{opacity:.7}
+#dialog .sync-form p{font-size:15px;line-height:1.6;margin:10px 0 14px}
+.codebox{background:white;border:1px solid #bbcfc0;padding:0 13px;margin:8px 0 14px;gap:10px;border-radius:13px}
+.codebox:focus-within{box-shadow:0 0 0 2px #49ac9c}
+.codebox input{font-size:16px;line-height:1.3;flex:1;min-width:0;height:47px;outline:none}
+.codebox button{height:44px;font-weight:600;font-size:14px;color:var(--green)}
+.consent{padding:12px;background:#eaf4e7;border-radius:12px;gap:10px;align-items:flex-start;color:#1e513d;font-size:15px;cursor:pointer}
+.consent input{width:20px;height:20px;accent-color:var(--green);margin:2px 0 0;flex:none}
+#bind-message:not(:empty){font-size:14px;padding:10px 0 0}
+#receipt{font:16px/1.4 monospace;overflow-wrap:anywhere;resize:none}
+.receipt-actions{justify-content:space-between}
+@media(max-width:630px){
+ .learner{padding:12px 14px;gap:7px 10px;margin-top:13px}
+ .sync-label{gap:8px;flex:1 1 165px}
+ .sync-action{padding:6px 13px}
+ .sync-actions{margin-left:auto}
+ .sync-label small{font-size:13px}
+ .sync-label svg{display:none}
+ #dialog .sync-form p{font-size:14px;margin:8px 0}
+}
+@media(max-width:375px){.sync-label{flex-basis:145px}.sync-action{padding:6px 10px}}
+
+
+.sync-form label[for="code"]{display:block;margin-top:14px}
+.sync-form .codebox:has(#local-nickname){margin-bottom:5px}
+.sync-form b,.gameword small,.sync-label b{overflow-wrap:anywhere}
+.sync-form b+.sync-link{margin-left:10px}

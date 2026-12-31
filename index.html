@@ -105,6 +105,9 @@ h2{font-size:clamp(22px,2vw,32px);font-weight:850;letter-spacing:.025em;line-hei
 .summarybuttons{display:flex;gap:14px;justify-content:center;margin:22px auto 7px}
 .summarybuttons .primary {font-size:17px;min-height:49px;padding:8px 1.25em}
 #review:not([hidden])+.again{box-shadow:none;color:var(--blue);background:#e5f4ff}
+#classPost{margin:15px auto}
+#classPost p{margin-bottom:9px;color:var(--sub);font-size:15px;line-height:1.55}
+#backToClass{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:750;font-size:17px;min-height:46px}
 dialog{color:var(--ink);border:0;background:var(--paper);width:min(92vw,420px);padding:33px 25px 22px;border-radius:24px;box-shadow:0 10px 40px #0c294730}
 dialog[open]{display:grid;justify-items:center}
 dialog::backdrop{background:#112d42a6}
@@ -258,6 +261,10 @@ dialog strong{font-size:20px;color:#ae3e2e}
         <p id="score"></p>
         <div id="collection"></div>
         <p class="reviewtext" id="reviewtext"></p>
+        <div id="classPost" hidden>
+          <p id="classMessage" role="status"></p>
+          <a id="backToClass" class="primary deliver" href="./learn/">回到学习站</a>
+        </div>
         <div class="summarybuttons">
           <button class="primary" id="review">再练错词</button>
           <button id="again" class="primary again">再玩一轮</button>
@@ -323,6 +330,51 @@ function shuffle(data){
   return arr;
 }
 const state={queue:[],pos:0,solved:false,wrong:new Set(),assisted:new Set(),misses:new Set(),review:false,sending:false,finished:false,hint:0};
+// Class sessions hand off complete rounds locally. Standalone games use no storage.
+function classContext(){
+  if(location.hash!=="#yiqi")return null;
+  try{
+    const {c,w,v,scope}=JSON.parse(sessionStorage.getItem("yiqi:postctx"));
+    if(typeof c!=="string"||!/^[A-Z0-9_-]{2,24}$/.test(c)||
+       typeof w!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(w)||new Date(w).toISOString().slice(0,10)!==w||
+       !Number.isSafeInteger(v)||v<1||typeof scope!=="string"||!scope||scope.length>256)return null;
+    return {c,w,v,scope};
+  }catch{return null;}
+}
+const ctx=classContext(),firstAnswers=new Map();
+let postSaved=false;
+function finishClassRound(){
+  if(location.hash!=="#yiqi")return;
+  const link=$("backToClass"),msg=$("classMessage");
+  $("classPost").hidden=false;
+  link.href="./learn/";
+  link.textContent="回到学习站";
+  if(!ctx||JSON.stringify(classContext())!==JSON.stringify(ctx)){
+    msg.textContent="没有找到本次班级信息，成绩未提交。请从班级页重新进入。";
+    return;
+  }
+  link.href="./learn/?c="+encodeURIComponent(ctx.c)+"&w="+encodeURIComponent(ctx.w);
+  link.textContent="回到班级";
+  if(!state.review){
+    postSaved=false;
+    const answers=Array.from(firstAnswers);
+    if(state.pos===BANK.length&&answers.length===BANK.length){
+      try{
+        const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");
+        sessionStorage.setItem("yiqi:post:"+id,JSON.stringify({ctx,at:Date.now(),id,answers}));
+        postSaved=true;
+      }catch{}
+    }
+  }
+  if(!postSaved){
+    msg.textContent="这轮成绩未能保存，尚未提交。请截图保留成绩。";
+    return;
+  }
+  link.textContent="回班级交成绩";
+  const right=Array.from(firstAnswers).filter(([word,v])=>word[1]===v).length;
+  msg.textContent=state.review?"重练不重复计分。回班级提交上一整轮的成绩。":
+    "首次选对 "+right+" / "+BANK.length+" 个词（含提示）。请回班级提交。";
+}
 const current=()=>state.queue[state.pos];
 let audioSeq=0,activeMini,queuedTrack;
 function stopAudio(){
@@ -388,6 +440,7 @@ function render(play){
   if(play)listen();
 }
 function start(queue,review=false,play=true){
+  if(ctx&&!review)firstAnswers.clear();
   stopAudio();state.queue=queue;state.pos=0;state.wrong.clear();state.assisted.clear();
   state.review=review;state.sending=false;state.finished=false;render(play);
 }
@@ -411,6 +464,7 @@ function choose(v){
   const b=$("choices").querySelector('[data-v="'+v+'"]');
   if(b.disabled)return;
   const item=current();
+  if(ctx&&location.hash==="#yiqi"&&!state.review&&!firstAnswers.has(item.word))firstAnswers.set(item.word,v);
   if(v!==item.word[1]){
     state.wrong.add(item.id);state.misses.add(v);
     b.classList.add("miss");b.disabled=true;
@@ -463,6 +517,8 @@ function summary(){
   $("review").textContent="重练 "+need.size+" 个词";
   $("reviewtext").textContent=need.size?"点图跟读。金边标出了答错或用过提示的词。":"点一张图，再跟小狐狸读一遍吧！";
   $("review").onclick=()=>start(shuffle(BANK.filter(i=>need.has(i.id))),true);
+  $("classPost").hidden=true;
+  finishClassRound();
   $("congrats").focus({preventScroll:true});
 }
 $("listen").onclick=$("stamp").onclick=()=>listen();

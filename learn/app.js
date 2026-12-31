@@ -1,4 +1,5 @@
 'use strict';
+const sync = window.YQSync;
 const $ = s => document.querySelector(s);
 const art = {
  home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
@@ -51,9 +52,9 @@ const datesFor=c=>Object.keys(data.weeks).filter(w=>w<=week&&data.weeks[w][c.id]
 function edition(c,requested){
  const all=datesFor(c);
  const w=all.includes(requested)?requested:all[0];
- return {c,w,all,l:w&&data.weeks[w][c.id]};
+ return {c,w,all,p:sync?.profile(c.id),l:w&&data.weeks[w][c.id]};
 }
-const keyOf=s=>s.c.id+'-'+s.w+'-'+(s.l.version||1);
+const keyOf=s=>s.c.id+'-'+s.w+'-'+(s.l.version||1)+(s.p?'-learner-'+s.p.scope:'');
 const getDone=s=>read('done-'+keyOf(s),[]);
 const result=s=>read('best-'+keyOf(s),null);
 const starButton=c=>`<button class="star" data-act="star" data-id="${c.id}" aria-label="收藏 ${c.id}" title="收藏班级" aria-pressed="${stars.includes(c.id)}">${ic('star',21)}</button>`;
@@ -75,9 +76,10 @@ function roomCard(c){
 }
 function gameEntry(s,featured=false,inClass=false){
  const score=featured?null:result(s);
- const cap=featured?'听音选字母 · 10 关':s.c.id+' · '+(inClass&&score!==null?'最佳 '+score+'/'+s.l.game.items.length:s.l.game.items.length+' 题');
+ const hasPostProfile=featured&&sync&&(s?s.p:data.classes.some(c=>c.phonics&&sync.profile(c.id)));
+ const cap=featured?(inClass?'听音选字母 · 10 关':hasPostProfile?'听音选字母 · 选班提交':'听音选字母 · 游客练习'):s.c.id+' · '+(!inClass?(s.p?sync.localLabel(s.p):'游客练习'):score!==null?'最佳 '+score+'/'+s.l.game.items.length:s.l.game.items.length+' 题');
  const title=featured?'森林拼读邮局':s.l.game.title;
- const startTag=featured?'<a href="../"':`<button data-act="play" data-id="${s.c.id}" data-week="${s.w}"`;
+ const startTag=featured?(hasPostProfile?'<a href="../#yiqi" data-sync="post"':'<a href="../"'):`<button data-act="play" data-id="${s.c.id}" data-week="${s.w}"`;
  return `${startTag} class="gamecard ${featured?'featured':''} ${inClass?'inline':''}">
  <span class="gameface">${avatar(featured?0:s.c.avatar)}<span class="gameword"><small>${cap}</small><b>${esc(title)}</b></span></span>
  <span class="gameline">${score!==null&&!inClass?'最佳 '+score+' / '+s.l.game.items.length:featured?ic('sound',15)+' 有声游戏':inClass?(score===null?'答题后看解析':'挑战新成绩'):lastText(s)+'练习'}<strong>${ic('play',13)}${score!==null?'再玩一次':'开始游戏'}</strong></span>
@@ -129,6 +131,7 @@ function classView(s){
  el.innerHTML=`<section class="inside">
  <div class="tools"><a href="./" data-route class="return">${ic('back',19)} 切换班级</a><div class="right">${starButton(c)}<button data-act="copy" class="shareclass">${ic('copy',16)} 复制班级链接</button></div></div>
  <div class="banner">${avatar(c.avatar)}<div><span class="course">${c.id} · ${esc(c.name)}</span><h1>${l?esc(l.title):'暂未发布'}</h1>${picker}</div></div>
+ ${sync?sync.panel(s):'<div class="note">在线提交暂不可用，请刷新页面后再试。当前仅支持游客练习。</div>'}
  ${!l?'<div class="note">本班还没有发布学习内容。</div>':`
  ${!current?`<p class="note">${all.includes(week)?'正在查看往期内容。<a href="'+link(c)+'" data-route>回到本周</a>':'本周内容还未发布，可以先复习最近一期。'}</p>`:''}
  <div class="panels"><section class="tasks panel">
@@ -136,7 +139,7 @@ function classView(s){
  <div class="track"><i id="fill"></i></div>
  ${l.kind==='建议复习'?'<p class="optional">以下内容供自主复习，可按需选做。</p>':''}
  <div class="tasklist">${l.tasks.map(([t,d],i)=>`<label class="item"><input type="checkbox" data-task="${i}" ${getDone(s).includes(i)?'checked':''}><span class="tick">${ic('check',18)}</span><span><b>${esc(t)}</b><span class="taskdesc">${esc(d)}</span></span></label>`).join('')}</div>
- <p class="privacy">${ic('info',15)} ${persist?'勾选和游戏成绩只保存在当前浏览器。':'当前浏览器只能临时记录进度。'}</p></section>
+ <p class="privacy">${ic('info',15)} ${persist?(s.p?'此处显示本机进度。老师能看到已提交的记录。':'游客进度只保存在当前浏览器。'):'当前浏览器只能临时记录进度。'}</p></section>
  <aside class="shelf panel"><h2>${ic('game',24)} 互动游戏</h2>${gameEntry(s,false,true)}${c.phonics?gameEntry(null,true,true):''}<a class="more" data-route href="${gamesURL}">去游戏乐园 ${ic('right',16)}</a></aside></div>`}
  </section>`;
  if(l)refreshMeter();
@@ -162,8 +165,10 @@ function go(url){history.pushState(null,'',url);route();}
 window.addEventListener('popstate',()=>{closeDialog();route();});
 document.addEventListener('change',e=>{
  if(e.target.matches('[data-task]')&&chosen){
+  if(sync&&!sync.matching(chosen)){route(false);toast('学习码已切换，请重新确认。');return;}
   const next=[...document.querySelectorAll('[data-task]:checked')].map(x=>+x.dataset.task);
   write('done-'+keyOf(chosen),next);refreshMeter();
+  sync?.record(chosen,'task',[+e.target.dataset.task,Number(e.target.checked)]);
   if(next.length===chosen.l.tasks.length)toast('完成啦！今天也很棒。');
  }
 });
@@ -175,23 +180,25 @@ function shuffle(arr) {
 }
 function startRound(s,missed){
  if(!s?.l)return;
+ if(sync&&!sync.matching(s)){route(false);toast('学习码已切换，请重新选择。');return;}
  if(!missed){history.pushState({playing:true},'',location.href);}
  const ids=missed||s.l.game.items.map((_,i)=>i);
- round={s,ids,i:0,wrong:[],retry:!!missed,locked:false};
+ round={s,ids,i:0,wrong:[],answers:[],retry:!!missed,locked:false};
  showQuestion();
 }
 function showQuestion(){
  const r=round,g=r.s.l.game,step=r.i+1;
+ if(sync&&!sync.matching(r.s)){route(false);toast('学习码已切换，已退出本轮。');return;}
  const item=g.items[r.ids[r.i]];
  const finish=!item;
  r.locked=false;
  const total=r.ids.length;
  const correct=total-r.wrong.length;
- if(finish&&!r.retry)write('best-'+keyOf(r.s),Math.max(result(r.s)||0,correct));
+
  const message=correct===total?(r.retry?'错题都学会了！':'全部答对啦！'):correct?'继续加油！':'再试一次吧！';
  document.title=g.title+' · 易启阅读';
  el.innerHTML=`<section class="quiz">
- <div class="tools"><button data-act="leave" class="return">${ic('back',18)} ${chosen?'回班级':'回游戏乐园'}</button><span>${r.s.c.id} · ${r.retry?'错题再练':lastText(r.s)+'练习'}</span></div>
+ <div class="tools"><button data-act="leave" class="return">${ic('back',18)} ${chosen?'回班级':'回游戏乐园'}</button><span>${r.s.c.id} · ${r.s.p?'码尾 '+r.s.p.code.slice(-4):'游客'} · ${r.retry?'错题再练':lastText(r.s)+'练习'}</span></div>
  <div class="quizbox panel">
  <div class="quiztop">${avatar(r.s.c.avatar)}<h1>${esc(g.title)}</h1><span>${Math.min(step,total)} / ${total}</span></div>
  <div class="segments">${r.ids.map((id,i)=>`<i class="${i<r.i?(r.wrong.includes(id)?'wrong':'ok'):i===r.i?'now':''}"></i>`).join('')}</div>
@@ -202,12 +209,13 @@ function showQuestion(){
  `<h2 id="question" tabindex="-1">${esc(item[0])}</h2>
  <div class="answers">${shuffle([1,2,3]).map((x,i)=>`<button class="choice" data-act="answer" data-x="${x}"><span>${'ABC'[i]}</span>${esc(item[x])}</button>`).join('')}</div>
  <div id="feedback" aria-live="polite"></div>`}
- </div></section>`;
+ </div>${finish&&sync?sync.panel(r.s,true):''}</section>`;
  window.scrollTo(0,0);
 }
 function answer(btn){
  const r=round;
  if(!r||r.locked||r.i>=r.ids.length)return;
+ if(sync&&!sync.matching(r.s)){route(false);toast('学习码已切换，已退出本轮。');return;}
  r.locked=true;
  const index=r.ids[r.i],item=r.s.l.game.items[index],correct=btn.dataset.x==='1';
  document.querySelectorAll('.choice').forEach(b=>{
@@ -215,7 +223,12 @@ function answer(btn){
   if(b.dataset.x==='1')b.classList.add('correct');
   else if(b===btn)b.classList.add('incorrect');
  });
+ r.answers.push([index,Number(btn.dataset.x)]);
  if(!correct)r.wrong.push(index);
+ if(r.answers.length===r.ids.length){
+  if(!r.retry)write('best-'+keyOf(r.s),Math.max(result(r.s)||0,r.ids.length-r.wrong.length));
+  sync?.record(r.s,r.retry?'retry':'game',r.answers);
+ }
  $('.segments .now').className=correct?'ok':'wrong';
  $('#feedback').innerHTML=`<div class="explain ${correct?'':'learn'}"><strong>${correct?'答对了！':'正确答案是 '+esc(item[1])}</strong><p>${esc(item[4])}</p></div>
  <button data-act="next" class="btn next">${r.i+1===r.ids.length?'看看成绩':'下一题'} ${ic('arrow',18)}</button>`;
@@ -231,7 +244,7 @@ function openDialog(content){
 }
 function closeDialog(){
  if(modal.hidden)return;
- modal.hidden=true;document.body.classList.remove('popup');focusBack?.focus();
+ modal.hidden=true;document.body.classList.remove('popup');$('#dialog').innerHTML='';focusBack?.focus();
 }
 function qrDialog(){
  openDialog(`<h2 id="modal-title">易启阅读 · 每周学习站</h2><img class="qr" src="entrance.png" alt="学习站入口二维码"><p>微信扫一扫，或长按识别二维码。<br>每周都用同一个入口。</p><button class="btn" data-act="copyhome">${ic('copy',17)} 复制学习站链接</button>`);
@@ -240,8 +253,9 @@ function help(){
  openDialog(`<h2 id="modal-title">学习站怎么用？</h2>
  <div class="tips"><b>找到自己的班级</b><p>输入班号，例如 029，点亮卡片上的星星。下次从「我的收藏」进入。</p>
  <b>查看每周任务</b><p>按北京时间周一至周日显示。学习内容由老师发布，往期可在班级页的日期栏切换。视频、学习册请用老师已发的材料。</p>
- <b>完成练习</b><p>学完一项点一下圆圈。小游戏答完可再练错题。有声游戏请打开媒体音量，玩完点微信返回。</p>
- <b>关于记录</b><p>无需登录。收藏、勾选和答题最佳成绩只存在本机当前浏览器中，清除缓存可能丢失。老师收不到打卡记录。</p></div>`);
+ <b>完成练习</b><p>学完一项点一下圆圈。小游戏答完可再练错题。有声游戏请打开媒体音量，绑定后玩完请点「回班级交成绩」。</p>
+ <b>使用学习码</b><p>游客进度只保存在本机。监护人在班级页同意绑定后，新的任务勾选和每轮答题将自动提交给老师。共用设备请先核对班级、本机昵称和码尾，换人请点「切换或退出」。</p>
+ <b>网络不通时</b><p>待补交的记录保留在本机。联网重试，或把微信回执单独发给老师。清除浏览器数据可能导致待补交记录丢失。</p></div>`);
 }
 async function copyLink(url){
  try{
@@ -256,7 +270,7 @@ document.addEventListener('keydown',e=>{
  if(modal.hidden)return;
  if(e.key==='Escape')closeDialog();
  if(e.key==='Tab'){
-  const f=Array.from($('#dialog').querySelectorAll('button,textarea'));
+  const f=Array.from($('#dialog').querySelectorAll('button:not([hidden]):not(:disabled),input:not(:disabled),textarea,a[href]'));
   if((!e.shiftKey&&document.activeElement===f[f.length-1])||(e.shiftKey&&document.activeElement===f[0])){
    e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus();
   }
@@ -291,7 +305,7 @@ document.addEventListener('click',e=>{
   case 'play':startRound(edition(data.classes.find(c=>c.id===id),w));break;
   case 'answer':answer(b);break;
   case 'next':if(round?.locked){round.i++;showQuestion();}break;
-  case 'restart':if(round){const s=round.s;round={s,ids:s.l.game.items.map((_,i)=>i),i:0,wrong:[],locked:false,retry:false};showQuestion();}break;
+  case 'restart':if(round){const s=round.s;round={s,ids:s.l.game.items.map((_,i)=>i),i:0,wrong:[],answers:[],locked:false,retry:false};showQuestion();}break;
   case 'retry':if(round?.wrong.length)startRound(round.s,round.wrong);break;
   case 'leave':if(history.state?.playing)history.back();else route();break;
   case 'qr':qrDialog();break;
@@ -314,6 +328,7 @@ async function loadData(){
   loadedAt=Date.now();
   if(!round&&(first||monday()!==week||JSON.stringify(data)!==JSON.stringify(next))){
    data=next;week=monday();route(first);
+   if(first)sync?.resume();
   }
  }catch{
   if(!data)el.innerHTML='<div class="empty"><h2>暂时没能载入班级</h2><p>请检查网络，再试一次。</p><button data-act="reload" class="btn">重新加载</button></div>';
