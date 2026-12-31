@@ -41,6 +41,12 @@
       "avatar": 14
     },
     {
+      "id": "YQ023",
+      "name": "绘本与拼读",
+      "group": "阅读",
+      "avatar": 15
+    },
+    {
       "id": "YQ006",
       "name": "桥梁书阅读",
       "group": "阅读",
@@ -1285,6 +1291,433 @@
               "beach",
               "sea",
               "beach 和 sea 一组，bread 和 head 一组。试着连读 We eat bread at the beach."
+            ]
+          ]
+        }
+      },
+      "YQ023": {
+        "title": "I’m a Frog!",
+        "kind": "课后任务",
+        "version": 1,
+        "tasks": [
+          [
+            "听写订正与造句",
+            "对照听写本订正错词。用「听写与词性」翻卡复习 pretend、frog、cow、fly、try、eat、learn、hope、pig、minutes。用错词造句，试着让 fly 在两句话里分别作名词和动词。"
+          ],
+          [
+            "复习板书，找规律",
+            "给青蛙生长图排序，讲清楚什么时候长出后腿和前腿。把 OW、EA、EAR 单词按读音分组，再用 bicycle、tricycle、recycle 解释 bi-、tri-、re-。"
+          ],
+          [
+            "完成 I’m a Frog! 展板",
+            "完成展板上的所有内容。指着展板，用完整的英文句子讲讲故事。再选择一幅图，解释自己是从哪里看出来的。"
+          ],
+          [
+            "读算式，说星期",
+            "用 plus、minus、times、divided by 和 equals 读算式。打开「今天星期几」，用 Yesterday was…、Today is…、Tomorrow will be… 说出三天的星期，再说一件自己的安排。"
+          ],
+          [
+            "熟读绘本，独立复述",
+            "朗读 I’m a Frog!，读出对话里的疑问、惊讶和语气变化。合上书，按开头、经过、结尾独立讲一遍。卡住时只看「故事复述」里的一个问题。"
+          ],
+          [
+            "预习 Waiting Is Not Easy!",
+            "用老师提供的音频听故事，再翻书看图、跟读。想一想故事里在等什么，等待时的心情有什么变化。选一句能看出心情变化的话读给家长听。"
+          ]
+        ],
+        "review": {
+          "date": "2026 年 12 月 27 日",
+          "feedback": "本节课围绕 I’m a Frog! 展开。孩子们一边读故事，一边观察青蛙从卵到成蛙的变化。请孩子分别讲两遍，一遍讲绘本里发生了什么，一遍讲池塘里青蛙怎样长大。",
+          "parent": "先请孩子不看图讲一讲，停住时只问 What happens next? 再一起找图核对。看到自行车时可以问 How many wheels can you see? 晚饭后用英语读一道算式，再聊聊今天和明天的安排。",
+          "life": [
+            [
+              "Eggs",
+              "蛙卵",
+              "At the beginning, there are eggs in the water."
+            ],
+            [
+              "Tadpole",
+              "蝌蚪",
+              "Next, a tadpole hatches from an egg."
+            ],
+            [
+              "Hind legs",
+              "长出后腿",
+              "Then the tadpole grows hind legs."
+            ],
+            [
+              "Front legs",
+              "长出前腿",
+              "After that, its front legs appear."
+            ],
+            [
+              "Froglet",
+              "幼蛙",
+              "Now it is a froglet. Its tail gets shorter."
+            ],
+            [
+              "Adult frog",
+              "成蛙",
+              "Finally, it grows into an adult frog."
+            ]
+          ],
+          "spelling": [
+            [
+              "pretend",
+              "动词",
+              "假装",
+              "I pretend to be a frog.",
+              "想一想自己能扮成什么。I pretend to be …"
+            ],
+            [
+              "frog",
+              "名词",
+              "青蛙",
+              "A frog can jump."
+            ],
+            [
+              "cow",
+              "名词",
+              "奶牛，母牛",
+              "I see a cow by the pond.",
+              "cow、how 和 clown 里的 ow 同音。"
+            ],
+            [
+              "fly",
+              "名词 / 动词",
+              "苍蝇，飞行",
+              "A fly is on a leaf. / Birds can fly.",
+              "a fly 指一只苍蝇。can fly 表示会飞。"
+            ],
+            [
+              "try",
+              "动词",
+              "尝试",
+              "I try to jump like a frog."
+            ],
+            [
+              "eat",
+              "动词",
+              "吃",
+              "What do frogs eat?"
+            ],
+            [
+              "learn",
+              "动词",
+              "学习",
+              "We learn about frogs.",
+              "比较 learn、early 和 earn 里的 ear。"
+            ],
+            [
+              "hope",
+              "动词",
+              "希望",
+              "I hope we can see a frog."
+            ],
+            [
+              "pig",
+              "名词",
+              "猪",
+              "A pig has four legs."
+            ],
+            [
+              "minutes",
+              "名词复数",
+              "分钟",
+              "We wait for five minutes.",
+              "一分钟说 one minute，两分钟说 two minutes。"
+            ]
+          ],
+          "soundGroups": [
+            [
+              "ow",
+              "cow",
+              "cow how wow clown",
+              "slow",
+              "slow snow window yellow",
+              "ow 的两种读音",
+              "How slow is the yellow bus?",
+              "cow 和 how 一组。slow 和 yellow 里的 ow 读长音 o。"
+            ],
+            [
+              "ea",
+              "tea",
+              "tea pea eat teach peach beach teacher",
+              "head",
+              "head bread",
+              "课堂词与补充对比词",
+              "We eat bread at the beach.",
+              "eat 和 beach 的 ea 读长音 e。补充对比词 head 和 bread 的 ea 读短音 e。"
+            ],
+            [
+              "ear",
+              "learn",
+              "learn early earn",
+              "near",
+              "near hear ear",
+              "课堂词与补充对比词",
+              "I can hear a bird early in the morning.",
+              "把 ear 作为一个整体来读。early 和 learn 一组，补充对比词 hear 和 near 一组。"
+            ]
+          ],
+          "building": [
+            [
+              "bi-",
+              "两个",
+              "bicycle",
+              "two wheels",
+              "A bicycle has two wheels.",
+              "bilingual",
+              "能使用两种语言",
+              "I can speak English and Chinese."
+            ],
+            [
+              "tri-",
+              "三个",
+              "tricycle",
+              "three wheels",
+              "A tricycle has three wheels.",
+              "triangle",
+              "三角形有三个角",
+              "A triangle has three angles."
+            ],
+            [
+              "re-",
+              "再一次，重新",
+              "recycle",
+              "use materials again",
+              "We recycle paper.",
+              "reread · rewrite · rebuild · replay · review",
+              "重读、重写、重建、重播、复习",
+              "Let’s reread the story."
+            ]
+          ],
+          "math": [
+            [
+              "11 × 2",
+              "22",
+              "Eleven times two equals twenty-two.",
+              "两个 11 相加。"
+            ],
+            [
+              "50 ÷ 2",
+              "25",
+              "Fifty divided by two equals twenty-five.",
+              "把 50 平均分成两份。"
+            ],
+            [
+              "2 × 8 + 10",
+              "26",
+              "Two times eight plus ten equals twenty-six.",
+              "先算 2 × 8 = 16，再加 10。"
+            ],
+            [
+              "10 + 4 × 9",
+              "46",
+              "Ten plus four times nine equals forty-six.",
+              "先乘后加。4 × 9 = 36，再加 10。"
+            ],
+            [
+              "60 ÷ 4 × 9",
+              "135",
+              "Sixty divided by four times nine equals one hundred and thirty-five.",
+              "乘除同级，从左往右。先得到 15，再乘 9。"
+            ],
+            [
+              "770 ÷ 5 × 1",
+              "154",
+              "Seven hundred and seventy divided by five times one equals one hundred and fifty-four.",
+              "770 ÷ 5 = 154，再乘 1，结果不变。"
+            ],
+            [
+              "200 × 4 ÷ 2",
+              "400",
+              "Two hundred times four divided by two equals four hundred.",
+              "先算 200 × 4 = 800，再除以 2。"
+            ],
+            [
+              "12 − 5",
+              "7",
+              "Twelve minus five equals seven.",
+              "补充减法练习。12 去掉 5，还剩 7。"
+            ]
+          ],
+          "retell": [
+            [
+              "开头",
+              "What is happening at the beginning?",
+              "一开始你听到了什么，谁在假装？",
+              "At the beginning, …"
+            ],
+            [
+              "经过",
+              "How does the friend react?",
+              "朋友听到后有什么反应？哪句话或哪个表情告诉了你？",
+              "Next, …"
+            ],
+            [
+              "转折",
+              "What does it mean to pretend?",
+              "“假装”是什么意思？你能用自己的动作解释吗？",
+              "Then, …"
+            ],
+            [
+              "结尾",
+              "What happens at the end?",
+              "最后谁又有了新的想法？现在合上绘本，从头讲一遍吧。",
+              "Finally, …"
+            ]
+          ]
+        },
+        "game": {
+          "title": "小青蛙成长记",
+          "stages": [
+            "池塘里的变化",
+            "辨读字母组合",
+            "拆词找线索",
+            "用英语算一算",
+            "星期小日历"
+          ],
+          "items": [
+            [
+              "池塘里的蛙卵孵化了。What comes out of an egg?",
+              "A tadpole.",
+              "A froglet.",
+              "An adult frog.",
+              "从蛙卵里孵出的是蝌蚪。试着说 A tadpole hatches from an egg."
+            ],
+            [
+              "观察蝌蚪的变化。Which legs appear first?",
+              "The hind legs.",
+              "The front legs.",
+              "All four legs appear together.",
+              "先看到后腿，再看到前腿。hind legs 也可以说 back legs。"
+            ],
+            [
+              "它已经长出四条腿，尾巴还剩一小截。What is it?",
+              "A froglet.",
+              "An egg.",
+              "An adult frog.",
+              "froglet 是幼蛙。它看起来已经像一只小青蛙，尾巴还在逐渐变短。"
+            ],
+            [
+              "把观察日记排好。哪一行是从蛙卵到成蛙的顺序？",
+              "Eggs → Tadpole → Froglet → Adult frog",
+              "Eggs → Froglet → Tadpole → Adult frog",
+              "Tadpole → Eggs → Adult frog → Froglet",
+              "先从卵孵出蝌蚪，再变成幼蛙，最后长成成蛙。试着用 First、Next、Then、Finally 串起来。"
+            ],
+            [
+              "读 cow，找出 ow 和它读音相同的词。",
+              "clown",
+              "snow",
+              "yellow",
+              "cow、clown、how 和 wow 一组。再试着连读 How now, brown cow?"
+            ],
+            [
+              "雪花落在窗前。哪个词里的 ow 和 snow 一样读长音 o？",
+              "window",
+              "how",
+              "cow",
+              "读 slow、snow、window、yellow。它们的 ow 都读长音 o。"
+            ],
+            [
+              "读 tea 和 peach。下面哪个词里的 ea 和它们发音相同？",
+              "teach",
+              "head",
+              "bread",
+              "tea、peach、teach 的 ea 都读长音 e。补充对照词 head 和 bread 的 ea 读短音 e。"
+            ],
+            [
+              "读 learn 和 early。下面哪个词和它们的 ear 同音？",
+              "earn",
+              "hear",
+              "near",
+              "learn 和 earn 只差开头的 l。early 也属于这一组。hear 和 near 是另一组。"
+            ],
+            [
+              "路边停着两辆车，分别有两个轮子和三个轮子。哪一个词指两轮车？",
+              "bicycle",
+              "tricycle",
+              "triangle",
+              "bi- 表示二。bicycle 有两个轮子，bilingual 与两种语言有关。"
+            ],
+            [
+              "tricycle 和 triangle 里的 tri- 给了你什么线索？",
+              "三个",
+              "两个",
+              "再一次",
+              "三轮车有三个轮子，三角形有三个角。tri- 表示三。"
+            ],
+            [
+              "老师说 Please reread the story. 你应该做什么？",
+              "Read the story again.",
+              "Write a new story.",
+              "Close the book.",
+              "re- 在这里表示再一次。reread 是再读，rewrite 是重写，recycle 是回收再利用。"
+            ],
+            [
+              "青蛙看见了一只苍蝇。哪一句里的 fly 是名词？",
+              "I see a fly.",
+              "Birds can fly.",
+              "I try to fly.",
+              "a fly 是一只苍蝇。另外两句里的 fly 都表示“飞”这个动作。"
+            ],
+            [
+              "选出 11 × 2 = 22 的正确读法。",
+              "Eleven times two equals twenty-two.",
+              "Eleven plus two equals twenty-two.",
+              "Eleven minus two equals twenty-two.",
+              "乘号 × 读 times，等号 = 读 equals。读完后试着换一组数字。"
+            ],
+            [
+              "Fifty divided by two equals twenty-five. 这句对应哪道算式？",
+              "50 ÷ 2 = 25",
+              "50 − 2 = 48",
+              "50 × 2 = 100",
+              "divided by 表示除以。把 50 平均分成两份，每份是 25。"
+            ],
+            [
+              "先算乘法，再读出得数。Two times eight plus ten equals …",
+              "twenty-six",
+              "thirty-six",
+              "sixteen",
+              "2 × 8 = 16，再加 10 得到 26。plus 表示加。"
+            ],
+            [
+              "池塘边有 12 只青蛙，5 只跳走了。Twelve ___ five equals seven.",
+              "minus",
+              "plus",
+              "times",
+              "跳走了 5 只，做减法。Twelve minus five equals seven."
+            ],
+            [
+              "Today is Monday. Yesterday ___ Sunday.",
+              "was",
+              "is",
+              "will be",
+              "星期一的前一天是星期日。Yesterday was Sunday."
+            ],
+            [
+              "Yesterday was Friday. Today is ___.",
+              "Saturday",
+              "Thursday",
+              "Sunday",
+              "Friday 之后是 Saturday。再说一句 Tomorrow will be Sunday."
+            ],
+            [
+              "Today is Wednesday. Tomorrow ___ Thursday.",
+              "will be",
+              "was",
+              "am",
+              "tomorrow 指明天。用 Tomorrow will be Thursday. 说出下一天。"
+            ],
+            [
+              "Today is Sunday. 哪一句同时说对了昨天和明天？",
+              "Yesterday was Saturday. Tomorrow will be Monday.",
+              "Yesterday was Monday. Tomorrow will be Saturday.",
+              "Yesterday was Friday. Tomorrow will be Tuesday.",
+              "先找到 Sunday，往前一天是 Saturday，往后一天是 Monday。再试着说出自己今天的星期。"
             ]
           ]
         }
