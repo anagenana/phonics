@@ -35,6 +35,12 @@
       "phonics": true
     },
     {
+      "id": "YQ020",
+      "name": "绘本与拼读",
+      "group": "阅读",
+      "avatar": 14
+    },
+    {
       "id": "YQ006",
       "name": "桥梁书阅读",
       "group": "阅读",
@@ -913,6 +919,372 @@
               "Quiero una pera.",
               "Quiero dos manzanas.",
               "dos 表示两个，pera 也要变成复数 peras。"
+            ]
+          ]
+        }
+      },
+      "YQ020": {
+        "title": "I Am Invited to a Party!",
+        "kind": "课后任务",
+        "version": 1,
+        "tasks": [
+          [
+            "听写订正与词性",
+            "对照听写本订正错词，检查拼写、词义和词性。选一个词试试两种用法。比如 I need a rest. 和 I rest after lunch. 再用错词造句。"
+          ],
+          [
+            "复习派对新词和例句",
+            "点开「词汇翻卡」，先读再翻。用 invite、invited、party、surprise、fancy、costume、swimming pool、ready、know、splash 说说自己的派对。"
+          ],
+          [
+            "换个场景问一问",
+            "选一张「派对口语卡」，先问 What if…? 再问 What can we do? 和 What do we need? 用完整句回答，再换一种派对试试。"
+          ],
+          [
+            "用 No、not、never 造句",
+            "想一想，怎样礼貌地拒绝，怎样说自己还没准备好，怎样说自己从来不做某件事？每种表达各说一句。"
+          ],
+          [
+            "读一读，给 ea 分组",
+            "先读 beach、peach、cream、eat、sea、dream、head、bread。听一听哪些词里的 ea 和 sea 一样，哪些和 head 一样。再打开拼读卡核对。"
+          ],
+          [
+            "完成展板，复述故事",
+            "完成课堂展板，用板书上的问题介绍派对。熟读 I Am Invited to a Party!，再合上书，按“收到邀请、猜测派对、准备物品、到达现场”的顺序复述。"
+          ],
+          [
+            "独立完成练习单",
+            "先独立做老师发的练习单，再对照参考答案检查和订正。说说错题考了什么。实在不会的题，读懂参考例句后，把对应句子抄写一遍。"
+          ],
+          [
+            "预习 Pigs Make Me Sneeze!",
+            "用老师发的材料听一遍故事，再翻书看图。扫码听词单并跟读，回到绘本中找到这些词，用荧光笔标出来。"
+          ]
+        ],
+        "review": {
+          "date": "2026 年 12 月 27 日",
+          "feedback": "收到派对邀请后，先猜一猜会是什么派对，再想想可以做什么、需要带什么。我们用这条线索练习完整表达，在句子里辨认词性，比较三种否定说法，并把 ea 按读音分成两组。",
+          "parent": "下次准备出门时，试着问 What kind of party is it? 给孩子一点时间想，再问 What can we do? 和 What do we need? 如果孩子只说出 goggles，可以提示 We need…，让孩子自己把话说完。先听完想法，再挑一个地方一起改。",
+          "words": [
+            [
+              "invite",
+              "动词",
+              "邀请",
+              "I invite my friends to my birthday party."
+            ],
+            [
+              "invited",
+              "过去分词，也可作形容词",
+              "受邀的",
+              "I am invited to a party.",
+              "am invited 表示“我受到了邀请”。在 invited guests 中，invited 修饰名词，意思是“受邀的客人”。"
+            ],
+            [
+              "party",
+              "名词",
+              "派对",
+              "We will have a party next week."
+            ],
+            [
+              "surprise",
+              "名词",
+              "惊喜",
+              "That is a surprise!"
+            ],
+            [
+              "fancy",
+              "形容词",
+              "华丽的，精致的",
+              "I wear fancy clothes."
+            ],
+            [
+              "costume",
+              "名词",
+              "化装服，戏服",
+              "I have a fancy costume."
+            ],
+            [
+              "swimming pool",
+              "名词短语",
+              "游泳池",
+              "I don’t have a swimming pool."
+            ],
+            [
+              "ready",
+              "形容词",
+              "准备好的",
+              "I am ready to eat lunch."
+            ],
+            [
+              "know",
+              "动词",
+              "知道，了解",
+              "I know a lot about parties."
+            ],
+            [
+              "splash",
+              "动词 / 名词",
+              "溅水，扑通声",
+              "I splash in the water.",
+              "I hear a splash. 这里的 splash 是名词。"
+            ]
+          ],
+          "spelling": [
+            [
+              "nap",
+              "名词 / 动词",
+              "小睡",
+              "I take a nap. / I nap after lunch."
+            ],
+            [
+              "dream",
+              "名词 / 动词",
+              "梦，做梦",
+              "I had a dream. / I dream about the sea."
+            ],
+            [
+              "rest",
+              "名词 / 动词",
+              "休息",
+              "I need a rest. / I rest after the party."
+            ],
+            [
+              "rested",
+              "形容词",
+              "休息好了的",
+              "I feel rested after a nap."
+            ],
+            [
+              "cranky",
+              "形容词",
+              "烦躁的，爱发脾气的",
+              "I get cranky when I’m tired."
+            ],
+            [
+              "tired",
+              "形容词",
+              "疲倦的",
+              "I feel tired."
+            ],
+            [
+              "happier",
+              "形容词比较级",
+              "更开心的",
+              "I feel happier now.",
+              "happy → happier → happiest"
+            ],
+            [
+              "hope",
+              "动词",
+              "希望",
+              "I hope you can come."
+            ],
+            [
+              "feel",
+              "动词",
+              "感觉，觉得",
+              "I feel happy today."
+            ],
+            [
+              "ready",
+              "形容词",
+              "准备好的",
+              "Are you ready for the party?"
+            ]
+          ],
+          "scenes": [
+            [
+              "生日派对",
+              "What if it’s a birthday party?",
+              "We can sing a birthday song and eat cake.",
+              "We need a birthday cake and some candles."
+            ],
+            [
+              "泳池派对",
+              "What if it’s a pool party?",
+              "We can swim and splash in the water.",
+              "We need swimsuits and goggles."
+            ],
+            [
+              "化装派对",
+              "What if it’s a costume party?",
+              "We can dress up as animals.",
+              "We need costumes and masks."
+            ],
+            [
+              "盛装派对",
+              "What if it’s a fancy party?",
+              "We can wear fancy clothes and dance.",
+              "We need fancy clothes."
+            ],
+            [
+              "新年派对",
+              "What if it’s a New Year’s party?",
+              "We can sing, dance and count down together.",
+              "We need food and balloons."
+            ],
+            [
+              "突然下雨",
+              "What if it rains?",
+              "We can take an umbrella.",
+              "We need an umbrella."
+            ]
+          ],
+          "negatives": [
+            [
+              "No",
+              "回答问题或礼貌拒绝",
+              "Would you like some cake?",
+              "No, thank you."
+            ],
+            [
+              "not",
+              "用在句子里，否定当前的情况或动作",
+              "Are you ready?",
+              "I am not ready yet."
+            ],
+            [
+              "never",
+              "表示一次也没有，从来不",
+              "Do you ever run by the pool?",
+              "I never run by the pool."
+            ]
+          ],
+          "phonics": [
+            [
+              "sea",
+              "beach",
+              "peach",
+              "cream",
+              "eat",
+              "dream"
+            ],
+            [
+              "head",
+              "bread"
+            ]
+          ]
+        },
+        "game": {
+          "title": "派对小策划师",
+          "stages": [
+            "收到邀请",
+            "准备派对",
+            "礼貌回答",
+            "辨读 ea"
+          ],
+          "items": [
+            [
+              "你想邀请好朋友。I ___ my friends to my party.",
+              "invite",
+              "ready",
+              "costume",
+              "invite 在这里是动作。说一说你想邀请谁，I invite … to my party."
+            ],
+            [
+              "你是收到邀请的人。怎么告诉家人？",
+              "I am invited to a party!",
+              "I invite my friends to a party!",
+              "I am ready for lunch!",
+              "I am invited 表示“我受到了邀请”。换成 I invite，就变成我邀请别人了。"
+            ],
+            [
+              "I have a fancy costume. 哪个词在形容这件衣服？",
+              "fancy",
+              "costume",
+              "have",
+              "fancy 告诉我们服装是什么样的，是形容词。costume 是名词，指这件化装服。"
+            ],
+            [
+              "出发前想休息。哪一句里的 rest 是动词？",
+              "I rest before the party.",
+              "I need a rest.",
+              "Let’s have a rest.",
+              "第一句的 rest 是“休息”这个动作。后两句的 a rest 表示“一次休息”，是名词。"
+            ],
+            [
+              "还不知道是什么派对。想问“要是化装派对呢？”选哪句？",
+              "What if it’s a costume party?",
+              "What do we need for the party?",
+              "What can we do at the party?",
+              "What if…? 用来提出一种可能。也可以把 a costume party 换成 a fancy party。"
+            ],
+            [
+              "It’s a pool party! What can we do? 请选择一个活动。",
+              "We can splash in the water.",
+              "We need goggles.",
+              "It’s a swimming pool.",
+              "What can we do? 问的是做什么。We can 后面用动作词，试着把 splash 换成 swim。"
+            ],
+            [
+              "要吹蜡烛了。What do we need for the birthday cake?",
+              "We need candles.",
+              "We can dance.",
+              "We need swimsuits.",
+              "问需要准备什么，用 We need 加物品。吹蜡烛要准备 candles。"
+            ],
+            [
+              "What if it rains? 我们还得走到派对现场。哪样能挡雨？",
+              "We can take an umbrella.",
+              "We can blow up balloons.",
+              "We can bring a cake.",
+              "把天气和要带的东西连起来说。It’s raining. We need an umbrella."
+            ],
+            [
+              "想礼貌地拒绝蛋糕。Would you like some cake? “___, thank you.”",
+              "No",
+              "Not",
+              "Never",
+              "回答不用或不要时，可以直接说 No, thank you."
+            ],
+            [
+              "你还没准备好。I am ___ ready yet.",
+              "not",
+              "no",
+              "don’t",
+              "am 后面加 not，表示现在还没准备好。准备好时可以说 I am ready now."
+            ],
+            [
+              "想强调“一次也没有”。I ___ run by the pool.",
+              "never",
+              "no",
+              "not",
+              "never 表示从来不，可以直接放在 run 前面。"
+            ],
+            [
+              "朋友问派对在哪里，你不知道。哪一句说得对？",
+              "I don’t know.",
+              "I no know.",
+              "I am not know.",
+              "know 是动词。这里用 do not know，缩写成 don’t know。"
+            ],
+            [
+              "读 sea，再读下面的词。哪一个词里的 ea 和 sea 读音相同？",
+              "peach",
+              "head",
+              "bread",
+              "sea 和 peach 的 ea 都读长音 e。再连起来读 sea、peach、beach。"
+            ],
+            [
+              "派对野餐篮里，哪个词的 ea 和 head 读音一样？",
+              "bread",
+              "cream",
+              "peach",
+              "head 和 bread 里的 ea 都读短音 e。试着读 I have some bread."
+            ],
+            [
+              "读 dream、cream 和 head。哪一组可以和 dream 放在一起？",
+              "cream 和 eat",
+              "head 和 bread",
+              "bread 和 cream",
+              "dream、cream、eat 的 ea 都读长音 e。head 和 bread 的 ea 读短音 e。"
+            ],
+            [
+              "最后一张邀请卡写着 beach、sea、bread。哪个词的 ea 读音不同？",
+              "bread",
+              "beach",
+              "sea",
+              "beach 和 sea 一组，bread 和 head 一组。试着连读 We eat bread at the beach."
             ]
           ]
         }

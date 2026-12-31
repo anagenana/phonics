@@ -109,7 +109,7 @@ function renderCards(){
  const list=data.classes.filter(c=>{
   const {l}=edition(c);
   if((saved&&!stars.includes(c.id))||(filter!=='全部'&&filter!==c.group)||(mode&&!l))return false;
-  return match([c.id,c.name,c.group,l?.title,l?.game.title,c.id==='ES'?'西语 español 西班牙语':'',c.phonics?'自然拼读 短元音 phonics':'',c.group==='阅读'?l?.tasks.map(p=>p.join(' ')).join(' '):''].join(' '));
+  return match([c.id,c.name,c.group,l?.title,l?.game.title,c.id==='ES'?'西语 español 西班牙语':'',c.phonics?'自然拼读 短元音 phonics':l?.review?.phonics?'自然拼读 ea phonics':'',c.group==='阅读'?l?.tasks.map(p=>p.join(' ')).join(' '):''].join(' '));
  }).sort((a,b)=>Number(stars.includes(b.id))-Number(stars.includes(a.id)));
  const special=list.filter(c=>c.special);
  const normal=list.filter(c=>!c.special);
@@ -123,6 +123,91 @@ function renderCards(){
  }
  $('#cards').innerHTML=html;
 }
+// Optional review panels for lessons with guided practice. No data is submitted by these cards.
+function reviewPanel(r){
+ if(!r?.scenes||!r?.words)return '';
+ const toggle=(k,topic,detail,icon)=>`<button data-act="review" data-key="${k}"><span>${ic(icon,19)}</span><span><b>${esc(topic)}</b><small>${esc(detail)}</small></span>${ic('right',17)}</button>`;
+ return `<section class="review-menu"><h3>课后复习卡</h3>
+  ${toggle('words','派对词汇翻卡',r.words.length+' 个新词与例句','book')}
+  ${toggle('spelling','听写与词性',r.spelling.length+' 个词，放进句子里读','list')}
+  ${toggle('scenes','派对口语卡','5 种派对和一个下雨天','star')}
+  ${toggle('negatives','怎么说“不”？','No · not · never','check')}
+  ${toggle('phonics','ea 拼读卡','8 个单词，两种读音','book')}
+  ${toggle('family','本节课学习反馈',r.date+' · 给家长','info')}</section>`;
+}
+let englishVoice;
+function findLocalEnglish(){
+ try{
+  const vs=window.speechSynthesis.getVoices().filter(v=>v.localService&&/^en(-|_|$)/i.test(v.lang));
+  return vs.find(v=>/^en(-|_)US$/i.test(v.lang))||vs[0];
+ }catch{}
+}
+function playReading(b){
+ const voice=findLocalEnglish();
+ if(!voice){toast('当前设备未找到英文语音，请参考课堂示范。');return;}
+ try{
+  const u=new SpeechSynthesisUtterance(b.dataset.text);
+  u.lang=voice.lang;u.voice=voice;u.rate=.8;
+  u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))toast('本机暂时无法播放，请参考课堂示范。');};
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+ }catch{toast('本机暂时无法播放，请参考课堂示范。');}
+}
+function showReview(key,idx=0){
+ const r=chosen?.l?.review;
+ if(!r||!['words','spelling','scenes','negatives','phonics','family'].includes(key))return;
+ const names={words:'派对词汇翻卡',spelling:'听写与词性',scenes:'派对口语卡',negatives:'怎么说“不”？',phonics:'ea 拼读卡',family:'本节课学习反馈'};
+ const entries=r[key],nav=key!=='family'&&key!=='phonics';
+ const play=t=>englishVoice?`<button class="read-word" aria-label="听读 ${esc(t)}" data-act="read" data-text="${esc(t)}">${ic('sound',19)}</button>`:'';
+ const line=(t,cl='')=>`<div class="line-en ${cl}"><span lang="en">${esc(t)}</span>${play(t)}</div>`;
+ const reveal=(label,content)=>`<details class="flip"><summary>${esc(label)}</summary><div>${content}</div></details>`;
+ const page=(i,type)=>`data-act="review" data-key="${key}" data-index="${i}" class="${type}"`;
+ if(nav)idx=(idx+entries.length)%entries.length;
+ let body='';
+ if(key==='family'){
+  body=`<div class="family-note"><strong>${esc(r.date)}</strong><h3>${esc(chosen.l.title)}</h3><p>${esc(r.feedback)}</p><p>结合 No、not 和 never，孩子们练习礼貌拒绝、说明当前状态和描述从不做的事。拼读时，以 sea 和 head 为线索比较 ea 的读音。</p><h3>在家怎么问？</h3><p>${esc(r.parent)}</p><h3>复述时可以这样开头</h3>${line('First, I get an invitation.')}<p>接着试用 Next、Then 和 Finally，带着展板讲一遍，再试着离开展板自己讲。</p></div>`;
+ }else if(key==='phonics'){
+  const mark=(t,i)=>esc(t).replace('ea','<span class="ea-mark '+(i?'curved':'straight')+'"><i>e</i><i>a</i></span>');
+  body=`<div class="guide-card">先看单词，把它们读给家长听。再说说哪一组和 sea 同音，哪一组和 head 同音。</div>`+
+   entries.map((words,i)=>`<section class="ea-set ${i?'short':''}"><h3>${i?'短音 e':'长音 e'} · ${esc(words[0])}</h3><div>${words.map(t=>englishVoice?`<button lang="en" data-act="read" data-text="${esc(t)}" aria-label="听读 ${esc(t)}">${mark(t,i)}${ic('sound',15)}</button>`:`<span lang="en">${mark(t,i)}</span>`).join('')}</div></section>`).join('')+
+    `<div class="try-en">读句子，找出两种读音${line('We eat bread at the beach.')}</div>`+
+    reveal('读完再核对','eat 和 beach 的 ea 读长音 e。bread 的 ea 和 head 一样，读短音 e。');
+ }else{
+  const [word,pos,meaning,example,note]=entries[idx];
+  if(key==='scenes'){
+   body=`<div class="scene-buttons">${entries.map(([label],i)=>`<button ${page(i,'scene-tab')} aria-pressed="${i===idx}">${esc(label)}</button>`).join('')}</div><div class="guide-card">先猜情境，再说活动和物品。每个问题都可以有不同答案。</div>
+    <div class="situation">${line(pos,'large')}</div>
+    ${line('What can we do?')}${reveal('说完再看活动示例',line(meaning))}
+    ${line('What do we need?')}${reveal('说完再看物品示例',line(example))}`;
+  }else if(key==='negatives'){
+   body=`<div class="guide-card">听家长提问，试着用 No、not 或 never 来回答。</div>
+    <div class="situation">${line(meaning,'large')}</div><strong>${esc(pos)}</strong>
+    ${reveal('我说好了，看看示例',line(example)+`<p>这句用 <b>${esc(word)}</b>。</p>`)}`;
+  }else{
+   body=`<div class="guide-card">先读单词，再猜词义和词性。合上卡片试着自己造句。</div>
+    <div class="word-face">${line(word,'large')}</div>
+    ${reveal('翻开看词性、词义和例句',`<b class="pos">${esc(pos)}</b><p>${esc(meaning)}</p>${example.split(' / ').map(t=>line(t)).join('')}${note?`<p>${esc(note)}</p>`:''}`)}`;
+  }
+ }
+ const html=`<section class="review-deck"><h2 id="modal-title">${names[key]}</h2>
+ ${body}${nav?`<div class="card-steps"><button ${page(idx-1,'prev-card')}>上一张</button><span>${idx+1} / ${entries.length}</span><button ${page(idx+1,'next-card')}>${idx===entries.length-1?'回第一张':'下一张'}</button></div>`:''}
+ ${englishVoice&&key!=='family'?'<small class="audio-note">点喇叭听本机英文示范</small>':''}</section>`;
+ if(!modal.hidden&&$('#dialog .review-deck')){
+  $('#dialog .review-deck').outerHTML=html;
+  $('#dialog').scrollTop=0;
+  $('#dialog .dismiss').focus();
+ }else openDialog(html);
+}
+function stageHeader(g,id){
+ if(!g.stages||id==null)return '';
+ const part=Math.floor(id/(g.items.length/g.stages.length));
+ return `<div class="party-step">第 ${part+1} 关 <span>${esc(g.stages[part])}</span></div>`;
+}
+function stageResults(g,r){
+ if(r.retry||!g.stages)return '';
+ const n=g.items.length/g.stages.length;
+ return `<div class="party-results">${g.stages.map((title,i)=>`<span>${esc(title)} <strong>${r.answers.filter(([j,a])=>Math.floor(j/n)===i&&a===1).length} / ${n}</strong></span>`).join('')}</div>`;
+}
+
 function classView(s){
  const {c,l,w,all}=s;
  document.title=c.id+' '+c.name+' · 易启阅读';
@@ -140,9 +225,10 @@ function classView(s){
  ${l.kind==='建议复习'?'<p class="optional">以下内容供自主复习，可按需选做。</p>':''}
  <div class="tasklist">${l.tasks.map(([t,d],i)=>`<label class="item"><input type="checkbox" data-task="${i}" ${getDone(s).includes(i)?'checked':''}><span class="tick">${ic('check',18)}</span><span><b>${esc(t)}</b><span class="taskdesc">${esc(d)}</span></span></label>`).join('')}</div>
  <p class="privacy">${ic('info',15)} ${persist?(s.p?'此处显示本机进度。老师能看到已提交的记录。':'未登记的游客练习不向老师提交。'):'当前浏览器只能临时记录进度。'}</p></section>
- <aside class="shelf panel"><h2>${ic('game',24)} 互动游戏</h2>${gameEntry(s,false,true)}${c.phonics?gameEntry(null,true,true):''}<a class="more" data-route href="${gamesURL}">去游戏乐园 ${ic('right',16)}</a></aside></div>`}
+ <aside class="shelf panel"><h2>${ic('game',24)} 互动游戏</h2>${l.game.stages?'<div class="stage-hint">4 关共 16 题，完成整轮后记分。</div>':''}${gameEntry(s,false,true)}${c.phonics?gameEntry(null,true,true):''}<a class="more" data-route href="${gamesURL}">去游戏乐园 ${ic('right',16)}</a>${reviewPanel(l.review)}</aside></div>`}
  </section>`;
  if(l)refreshMeter();
+ if(l?.review)findLocalEnglish();
  if($('#picker'))$('#picker').onchange=e=>go(link(c,e.target.value));
 }
 function refreshMeter(){
@@ -203,7 +289,8 @@ function showQuestion(){
  <div class="quizbox panel">
  <div class="quiztop">${avatar(r.s.c.avatar)}<h1>${esc(g.title)}</h1><span>${Math.min(step,total)} / ${total}</span></div>
  <div class="segments">${r.ids.map((id,i)=>`<i class="${i<r.i?(r.wrong.includes(id)?'wrong':'ok'):i===r.i?'now':''}"></i>`).join('')}</div>
- ${finish?`<div class="score">${avatar(correct===total?14:15)}<h2>${message}</h2><p>这次答对了 <b>${correct}</b> / ${total} 题</p>
+ ${stageHeader(g,r.ids[r.i])}
+ ${finish?`<div class="score">${avatar(correct===total?14:15)}<h2>${message}</h2><p>这次答对了 <b>${correct}</b> / ${total} 题</p>${stageResults(g,r)}
  ${r.wrong.length?'<button class="btn" data-act="retry">'+ic('replay',17)+' 再练 '+r.wrong.length+' 道错题</button>':''}
  <button class="btn ${r.wrong.length?'soft':''}" data-act="restart">${ic('replay',17)} 再玩一轮</button>
  <button data-act="leave" class="more">${chosen?'返回学习任务':'返回游戏乐园'}</button></div>`:
@@ -293,6 +380,8 @@ document.addEventListener('click',e=>{
  if(!b||b.disabled)return;
  const {act,id,group,week:w}=b.dataset;
  switch(act){
+  case 'review':englishVoice=findLocalEnglish();showReview(b.dataset.key,Number(b.dataset.index||0));break;
+  case 'read':playReading(b);break;
   case 'filter':
    filter=group;document.querySelectorAll('[data-act=filter]').forEach(f=>f.setAttribute('aria-pressed',f.dataset.group===filter));renderCards();break;
   case 'reset':filter='全部';renderFilters();q='';$('#search').value='';$('[data-act=clear]').hidden=true;renderCards();break;
@@ -339,7 +428,7 @@ function startLessons(value){
  }
 }
 function readLessons(){
- const url='./weekly.json?t='+Math.floor(Date.now()/300000);
+ const url='./weekly.json?catalog=20261231&t='+Math.floor(Date.now()/300000);
  if(window.fetch)return fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('weekly');return r.json();});
  return new Promise((resolve,reject)=>{
   const req=new XMLHttpRequest();req.open('GET',url,true);req.timeout=7000;
