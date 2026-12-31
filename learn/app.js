@@ -1,0 +1,324 @@
+'use strict';
+const $ = s => document.querySelector(s);
+const art = {
+ home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',
+ star:'m12 2.5 3 6.1 6.8 1-4.9 4.8 1.1 6.8-6-3.2-6 3.2 1.1-6.8-4.9-4.8 6.8-1z',
+ game:'M9 6h6c4-1 5 1 6 6l1 5q0 5-4 2l-3-3H9l-3 3q-4 3-4-2l1-5C4 7 5 5 9 6ZM6 11h4m-2-2v4m7-1h.3m2-2h.3',
+ book:'M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ check:'m5 12 5 5L20 6',
+ list:'M10 6h11M10 12h11m-11 6h11M2 5l2 2 3-3M2 11l2 2 3-3M2 17l2 2 3-3',
+ calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m3 0h1m-9 3h1m3 0h1',
+ search:'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5',
+ qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3m-7 4h.5m4.5 0h2v-1',
+ copy:'M9 8h10q2 0 2 2v10q0 2-2 2H9q-2 0-2-2V10q0-2 2-2ZM3 16V4q0-2 2-2h10',
+ arrow:'M4 12h16m-7-7 7 7-7 7',
+ back:'M20 12H4m7-7-7 7 7 7',
+ right:'m9 6 6 6-6 6',
+ down:'m6 9 6 6 6-6',
+ close:'m6 6 12 12M6 18 18 6',
+ play:'M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z',
+ replay:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+ sound:'M3 9h4l6-5v16l-6-5H3zm13 0q3 3 0 6m3-9q6 6 0 12',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.6'
+};
+const ic=(name,n=20)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="'+(name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+art[name]+'"/></svg>';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const el=$('#main'), foot=$('#foot'), modal=$('#modal');
+const day=86400000;
+function monday(now=Date.now()) {
+ const t=new Date(now+8*3600000);
+ return new Date(+t-(t.getUTCDay()+6)%7*day).toISOString().slice(0,10);
+}
+function dates(w){
+ const a=Date.parse(w+'T00:00:00Z');
+ const f=t=>(new Date(t).getUTCMonth()+1)+'月'+new Date(t).getUTCDate()+'日';
+ return f(a)+' – '+f(a+6*day);
+}
+let data, week=monday(), q='', filter='全部', tab='home', chosen=null, round=null, noticeTimer, focusBack, live=false;
+const cache={};
+let persist=true;
+const read=(k,d)=>{try{const v=JSON.parse(localStorage.getItem('yiqi:'+k));if(v!=null)return v;}catch{persist=false;}return cache[k]??d;};
+function write(k,v){cache[k]=v;try{localStorage.setItem('yiqi:'+k,JSON.stringify(v));}catch{persist=false;toast('当前浏览器只能临时记录进度');}}
+let stars=read('stars',[]);
+if(!Array.isArray(stars))stars=[];
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>t.classList.remove('on'),2200);}
+const link=(c,w)=>'?c='+c.id+(w?'&w='+w:'');
+const gamesURL='?view=games';
+const views=[['home','班级首页','home','./'],['games','游戏乐园','game',gamesURL],['saved','我的收藏','star','?view=saved']];
+const colors=['#fff1cf','#fbe7e2','#ffedcd','#e0f1ff','#fcedda','#e0f2e9','#f8ead5','#e8edfc','#fff0d6','#ffe9d2','#fae5ee','#e8e8fa','#e4f0fd','#ffead6','#f6f1d9','#e1f2ca'];
+const avatar=n=>`<span class="animal" aria-hidden="true" style="--tone:${colors[n]};--x:${(n%4)*100/3}%;--y:${Math.floor(n/4)*100/3}%"><i></i></span>`;
+const datesFor=c=>Object.keys(data.weeks).filter(w=>w<=week&&data.weeks[w][c.id]).sort().reverse();
+function edition(c,requested){
+ const all=datesFor(c);
+ const w=all.includes(requested)?requested:all[0];
+ return {c,w,all,l:w&&data.weeks[w][c.id]};
+}
+const keyOf=s=>s.c.id+'-'+s.w+'-'+(s.l.version||1);
+const getDone=s=>read('done-'+keyOf(s),[]);
+const result=s=>read('best-'+keyOf(s),null);
+const starButton=c=>`<button class="star" data-act="star" data-id="${c.id}" aria-label="收藏 ${c.id}" title="收藏班级" aria-pressed="${stars.includes(c.id)}">${ic('star',21)}</button>`;
+function navbar(){
+ $('#nav').innerHTML=views.map(([v,label,icon,url])=>`<a href="${url}" data-route ${tab===v?'aria-current="page"':''}>${ic(icon)}${label}</a>`).join('');
+ $('#share').innerHTML=ic('qr',21)+'<span>分享</span>';
+ foot.innerHTML=`<span>易启阅读 · YIQI READING</span><button data-act="help">${ic('info',16)} 使用说明</button><button data-act="qr">${ic('qr',16)} 学习站二维码</button>`;
+}
+
+const lastText=s=>s.w===week?'本周':dates(s.w);
+function roomCard(c){
+ const s=edition(c);
+ const {l,w}=s,done=l?getDone(s).length:0;
+ return `<article class="room">
+ <a class="entry" data-route href="${link(c)}">
+ <div class="row">${avatar(c.avatar)}<div class="descr"><div class="code">${c.id} <span>${esc(c.name)}</span></div><div class="topic">${l?esc(l.title):'等待发布'}</div></div></div>
+ <div class="summary">${l?`<span>${ic('list',16)} ${w===week?(done?done+'/':'')+l.tasks.length+' 项'+(l.kind==='建议复习'?'复习':'任务'):'往期复习'}</span><span>${ic('game',17)} ${c.phonics?2:1} 个游戏</span>`:'暂无本周任务'}<strong>进入 ${ic('arrow',15)}</strong></div>
+ </a>${starButton(c)}</article>`;
+}
+function gameEntry(s,featured=false,inClass=false){
+ const score=featured?null:result(s);
+ const cap=featured?'听音选字母 · 10 关':s.c.id+' · '+(inClass&&score!==null?'最佳 '+score+'/'+s.l.game.items.length:s.l.game.items.length+' 题');
+ const title=featured?'森林拼读邮局':s.l.game.title;
+ const startTag=featured?'<a href="../"':`<button data-act="play" data-id="${s.c.id}" data-week="${s.w}"`;
+ return `${startTag} class="gamecard ${featured?'featured':''} ${inClass?'inline':''}">
+ <span class="gameface">${avatar(featured?0:s.c.avatar)}<span class="gameword"><small>${cap}</small><b>${esc(title)}</b></span></span>
+ <span class="gameline">${score!==null&&!inClass?'最佳 '+score+' / '+s.l.game.items.length:featured?ic('sound',15)+' 有声游戏':inClass?(score===null?'答题后看解析':'挑战新成绩'):lastText(s)+'练习'}<strong>${ic('play',13)}${score!==null?'再玩一次':'开始游戏'}</strong></span>
+ </${featured?'a':'button'}>`;
+}
+function renderHome(){
+ const game=tab==='games', saved=tab==='saved';
+ const heading=game?'游戏乐园':saved?'我的收藏':'每周学习站';
+ document.title='易启阅读 · '+heading;
+ el.innerHTML=`<section class="hero"><div class="hero-copy">
+ <div class="date">${ic('calendar',17)}${dates(week)}</div>
+ <h1>${heading}</h1>
+ <label class="search">${ic('search',21)}<input id="search" type="search" inputmode="search" enterkeyhint="search" aria-label="搜索班级" placeholder="${game?'搜索游戏名或班级编号':'输入班级编号或课程名称'}" value="${esc(q)}" autocomplete="off"><button type="button" data-act="clear" aria-label="清空搜索" ${q?'':'hidden'}>${ic('close',18)}</button></label>
+ </div></section>
+ <section class="catalog"><div class="toolbar"><h2>${game?'选择游戏':saved?'已收藏班级':'选择班级'}<small id="count"></small></h2><div class="filters" id="filters"></div></div><div id="cards"></div></section>`;
+ renderFilters();
+ renderCards();
+ $('#search').oninput=e=>{q=e.target.value;$('[data-act=clear]').hidden=!q;renderCards();};
+ $('#search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur();};
+}
+function renderFilters(){
+ $('#filters').innerHTML=['全部',...new Set(data.classes.map(c=>c.group))].map(g=>`<button data-act="filter" data-group="${esc(g)}" aria-pressed="${filter===g}">${esc(g)}</button>`).join('');
+}
+function renderCards(){
+ const mode=tab==='games', saved=tab==='saved';
+ const match=t=>t.toLowerCase().replace(/\s/g,'').includes(q.trim().toLowerCase().replace(/\s/g,''));
+ const list=data.classes.filter(c=>{
+  const {l}=edition(c);
+  if((saved&&!stars.includes(c.id))||(filter!=='全部'&&filter!==c.group)||(mode&&!l))return false;
+  return match([c.id,c.name,c.group,l?.title,l?.game.title,c.id==='ES'?'西语 español 西班牙语':'',c.phonics?'自然拼读 短元音 phonics':'',c.group==='阅读'?l?.tasks.flat().join(' '):''].join(' '));
+ }).sort((a,b)=>Number(stars.includes(b.id))-Number(stars.includes(a.id)));
+ const special=list.filter(c=>c.special);
+ const normal=list.filter(c=>!c.special);
+ const hasPost=mode&&(filter==='启蒙拼读'||filter==='全部'||list.some(c=>c.phonics))&&(match('森林拼读邮局 短元音 自然拼读 phonics 有声游戏')||list.some(c=>c.phonics));
+ $('#count').textContent=mode?list.length+(hasPost?1:0):list.length;
+ let html=mode?'<div class="grid games">'+(hasPost?gameEntry(null,true):'')+list.map(c=>gameEntry(edition(c))).join('')+'</div>':
+ `<div class="grid">${normal.map(roomCard).join('')}</div>${special.length?`<h3 class="special">专项练习</h3><div class="grid">${special.map(roomCard).join('')}</div>`:''}`;
+ if(!list.length&&!hasPost){
+  const noFav=saved&&!stars.length;
+  html=`<div class="empty">${avatar(1)}<h3>${noFav?'还没有收藏班级':'没有找到匹配的内容'}</h3><p>${noFav?'点亮班级卡片右上角的星星，下次从这里直接进入。':'试试只输入班号中的数字，或切换到全部课程。'}</p>${noFav?'<a data-route class="btn" href="./">去选班级</a>':'<button class="btn" data-act="reset">查看全部</button>'}</div>`;
+ }
+ $('#cards').innerHTML=html;
+}
+function classView(s){
+ const {c,l,w,all}=s;
+ document.title=c.id+' '+c.name+' · 易启阅读';
+ const current=w===week;
+ const picker=all.length>1?`<label class="picker">${ic('calendar',16)}<select id="picker" aria-label="切换学习周">${all.map(d=>`<option value="${d}" ${w===d?'selected':''}>${d===week?'本周 · ':d.slice(0,4)+'年 '}${dates(d)}</option>`).join('')}</select>${ic('down',16)}</label>`:w?`<span class="period">${ic('calendar',17)} ${current?'本周 · ':w.slice(0,4)+'年 '}${dates(w)}</span>`:'';
+ el.innerHTML=`<section class="inside">
+ <div class="tools"><a href="./" data-route class="return">${ic('back',19)} 切换班级</a><div class="right">${starButton(c)}<button data-act="copy" class="shareclass">${ic('copy',16)} 复制班级链接</button></div></div>
+ <div class="banner">${avatar(c.avatar)}<div><span class="course">${c.id} · ${esc(c.name)}</span><h1>${l?esc(l.title):'暂未发布'}</h1>${picker}</div></div>
+ ${!l?'<div class="note">本班还没有发布学习内容。</div>':`
+ ${!current?`<p class="note">${all.includes(week)?'正在查看往期内容。<a href="'+link(c)+'" data-route>回到本周</a>':'本周内容还未发布，可以先复习最近一期。'}</p>`:''}
+ <div class="panels"><section class="tasks panel">
+ <div class="tasktop"><h2>${ic('list',23)} ${esc(l.kind)}</h2><span id="progress"></span></div>
+ <div class="track"><i id="fill"></i></div>
+ ${l.kind==='建议复习'?'<p class="optional">以下内容供自主复习，可按需选做。</p>':''}
+ <div class="tasklist">${l.tasks.map(([t,d],i)=>`<label class="item"><input type="checkbox" data-task="${i}" ${getDone(s).includes(i)?'checked':''}><span class="tick">${ic('check',18)}</span><span><b>${esc(t)}</b><span class="taskdesc">${esc(d)}</span></span></label>`).join('')}</div>
+ <p class="privacy">${ic('info',15)} ${persist?'勾选和游戏成绩只保存在当前浏览器。':'当前浏览器只能临时记录进度。'}</p></section>
+ <aside class="shelf panel"><h2>${ic('game',24)} 互动游戏</h2>${gameEntry(s,false,true)}${c.phonics?gameEntry(null,true,true):''}<a class="more" data-route href="${gamesURL}">去游戏乐园 ${ic('right',16)}</a></aside></div>`}
+ </section>`;
+ if(l)refreshMeter();
+ if($('#picker'))$('#picker').onchange=e=>go(link(c,e.target.value));
+}
+function refreshMeter(){
+ const a=getDone(chosen).length,b=chosen.l.tasks.length;
+ $('#progress').textContent=(a===b?'全部完成！ ':'已完成 ')+a+' / '+b;
+ $('#fill').style.width=(a/b*100)+'%';
+}
+function route(top=true){
+ if(!data)return;
+ round=null;chosen=null;
+ const p=new URLSearchParams(location.search),c=data.classes.find(x=>x.id===(p.get('c')||'').toUpperCase());
+ const dest=views.find(v=>v[0]===p.get('view'))?.[0]||'home';
+ if(tab!==dest){q='';filter='全部';}
+ tab=dest;navbar();
+ if(c){chosen=edition(c,p.get('w'));classView(chosen);}
+ else renderHome();
+ if(top)window.scrollTo(0,0);
+}
+function go(url){history.pushState(null,'',url);route();}
+window.addEventListener('popstate',()=>{closeDialog();route();});
+document.addEventListener('change',e=>{
+ if(e.target.matches('[data-task]')&&chosen){
+  const next=[...document.querySelectorAll('[data-task]:checked')].map(x=>+x.dataset.task);
+  write('done-'+keyOf(chosen),next);refreshMeter();
+  if(next.length===chosen.l.tasks.length)toast('完成啦！今天也很棒。');
+ }
+});
+
+function shuffle(arr) {
+ const v=arr.slice();
+ for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]];}
+ return v;
+}
+function startRound(s,missed){
+ if(!s?.l)return;
+ if(!missed){history.pushState({playing:true},'',location.href);}
+ const ids=missed||s.l.game.items.map((_,i)=>i);
+ round={s,ids,i:0,wrong:[],retry:!!missed,locked:false};
+ showQuestion();
+}
+function showQuestion(){
+ const r=round,g=r.s.l.game,step=r.i+1;
+ const item=g.items[r.ids[r.i]];
+ const finish=!item;
+ r.locked=false;
+ const total=r.ids.length;
+ const correct=total-r.wrong.length;
+ if(finish&&!r.retry)write('best-'+keyOf(r.s),Math.max(result(r.s)||0,correct));
+ const message=correct===total?(r.retry?'错题都学会了！':'全部答对啦！'):correct?'继续加油！':'再试一次吧！';
+ document.title=g.title+' · 易启阅读';
+ el.innerHTML=`<section class="quiz">
+ <div class="tools"><button data-act="leave" class="return">${ic('back',18)} ${chosen?'回班级':'回游戏乐园'}</button><span>${r.s.c.id} · ${r.retry?'错题再练':lastText(r.s)+'练习'}</span></div>
+ <div class="quizbox panel">
+ <div class="quiztop">${avatar(r.s.c.avatar)}<h1>${esc(g.title)}</h1><span>${Math.min(step,total)} / ${total}</span></div>
+ <div class="segments">${r.ids.map((id,i)=>`<i class="${i<r.i?(r.wrong.includes(id)?'wrong':'ok'):i===r.i?'now':''}"></i>`).join('')}</div>
+ ${finish?`<div class="score">${avatar(correct===total?14:15)}<h2>${message}</h2><p>这次答对了 <b>${correct}</b> / ${total} 题</p>
+ ${r.wrong.length?'<button class="btn" data-act="retry">'+ic('replay',17)+' 再练 '+r.wrong.length+' 道错题</button>':''}
+ <button class="btn ${r.wrong.length?'soft':''}" data-act="restart">${ic('replay',17)} 再玩一轮</button>
+ <button data-act="leave" class="more">${chosen?'返回学习任务':'返回游戏乐园'}</button></div>`:
+ `<h2 id="question" tabindex="-1">${esc(item[0])}</h2>
+ <div class="answers">${shuffle([1,2,3]).map((x,i)=>`<button class="choice" data-act="answer" data-x="${x}"><span>${'ABC'[i]}</span>${esc(item[x])}</button>`).join('')}</div>
+ <div id="feedback" aria-live="polite"></div>`}
+ </div></section>`;
+ window.scrollTo(0,0);
+}
+function answer(btn){
+ const r=round;
+ if(!r||r.locked||r.i>=r.ids.length)return;
+ r.locked=true;
+ const index=r.ids[r.i],item=r.s.l.game.items[index],correct=btn.dataset.x==='1';
+ document.querySelectorAll('.choice').forEach(b=>{
+  b.disabled=true;
+  if(b.dataset.x==='1')b.classList.add('correct');
+  else if(b===btn)b.classList.add('incorrect');
+ });
+ if(!correct)r.wrong.push(index);
+ $('.segments .now').className=correct?'ok':'wrong';
+ $('#feedback').innerHTML=`<div class="explain ${correct?'':'learn'}"><strong>${correct?'答对了！':'正确答案是 '+esc(item[1])}</strong><p>${esc(item[4])}</p></div>
+ <button data-act="next" class="btn next">${r.i+1===r.ids.length?'看看成绩':'下一题'} ${ic('arrow',18)}</button>`;
+ const more=$('.next');
+ if(more.getBoundingClientRect().bottom>innerHeight-10)more.scrollIntoView({block:'end',behavior:'smooth'});
+}
+const mainURL=new URL('./',location.href).href;
+function openDialog(content){
+ focusBack=document.activeElement;
+ $('#dialog').innerHTML='<button class="dismiss" aria-label="关闭" data-act="close">'+ic('close',23)+'</button>'+content;
+ modal.hidden=false;document.body.classList.add('popup');
+ $('.dismiss').focus();
+}
+function closeDialog(){
+ if(modal.hidden)return;
+ modal.hidden=true;document.body.classList.remove('popup');focusBack?.focus();
+}
+function qrDialog(){
+ openDialog(`<h2 id="modal-title">易启阅读 · 每周学习站</h2><img class="qr" src="entrance.png" alt="学习站入口二维码"><p>微信扫一扫，或长按识别二维码。<br>每周都用同一个入口。</p><button class="btn" data-act="copyhome">${ic('copy',17)} 复制学习站链接</button>`);
+}
+function help(){
+ openDialog(`<h2 id="modal-title">学习站怎么用？</h2>
+ <div class="tips"><b>找到自己的班级</b><p>输入班号，例如 029，点亮卡片上的星星。下次从「我的收藏」进入。</p>
+ <b>查看每周任务</b><p>按北京时间周一至周日显示。学习内容由老师发布，往期可在班级页的日期栏切换。视频、学习册请用老师已发的材料。</p>
+ <b>完成练习</b><p>学完一项点一下圆圈。小游戏答完可再练错题。有声游戏请打开媒体音量，玩完点微信返回。</p>
+ <b>关于记录</b><p>无需登录。收藏、勾选和答题最佳成绩只存在本机当前浏览器中，清除缓存可能丢失。老师收不到打卡记录。</p></div>`);
+}
+async function copyLink(url){
+ try{
+  await navigator.clipboard.writeText(url);
+  closeDialog();toast('链接已复制，可以粘贴到微信了');
+ }catch{
+  openDialog(`<h2 id="modal-title">长按复制链接</h2><textarea aria-label="分享链接" readonly>${esc(url)}</textarea>`);
+  $('textarea').focus();$('textarea').select();
+ }
+}
+document.addEventListener('keydown',e=>{
+ if(modal.hidden)return;
+ if(e.key==='Escape')closeDialog();
+ if(e.key==='Tab'){
+  const f=Array.from($('#dialog').querySelectorAll('button,textarea'));
+  if((!e.shiftKey&&document.activeElement===f[f.length-1])||(e.shiftKey&&document.activeElement===f[0])){
+   e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus();
+  }
+ }
+});
+document.addEventListener('click',e=>{
+ if(e.target===modal){closeDialog();return;}
+ const a=e.target.closest('[data-route]');
+ if(a&&data&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
+  e.preventDefault();
+  let url=a.getAttribute('href');
+  if(url==='./'&&!chosen){filter='全部';q='';}
+  if(round)history.replaceState(null,'',url),route();
+  else go(url);
+  return;
+ }
+ const b=e.target.closest('[data-act]');
+ if(!b||b.disabled)return;
+ const {act,id,group,week:w}=b.dataset;
+ switch(act){
+  case 'filter':
+   filter=group;document.querySelectorAll('[data-act=filter]').forEach(f=>f.setAttribute('aria-pressed',f.dataset.group===filter));renderCards();break;
+  case 'reset':filter='全部';renderFilters();q='';$('#search').value='';$('[data-act=clear]').hidden=true;renderCards();break;
+  case 'clear':e.preventDefault();q='';$('#search').value='';b.hidden=true;renderCards();$('#search').focus();break;
+  case 'star':{
+   stars=stars.includes(id)?stars.filter(x=>x!==id):[id,...stars];write('stars',stars);
+   b.setAttribute('aria-pressed',stars.includes(id));
+   if(tab==='saved'&&!chosen)renderCards();
+   if(persist)toast(stars.includes(id)?id+' 已加入我的收藏':'已取消收藏 '+id);
+   break;
+  }
+  case 'play':startRound(edition(data.classes.find(c=>c.id===id),w));break;
+  case 'answer':answer(b);break;
+  case 'next':if(round?.locked){round.i++;showQuestion();}break;
+  case 'restart':if(round){const s=round.s;round={s,ids:s.l.game.items.map((_,i)=>i),i:0,wrong:[],locked:false,retry:false};showQuestion();}break;
+  case 'retry':if(round?.wrong.length)startRound(round.s,round.wrong);break;
+  case 'leave':if(history.state?.playing)history.back();else route();break;
+  case 'qr':qrDialog();break;
+  case 'help':help();break;
+  case 'copy':copyLink(new URL(link(chosen.c),mainURL).href);break;
+  case 'copyhome':copyLink(mainURL);break;
+  case 'close':closeDialog();break;
+  case 'reload':loadData();break;
+ }
+});
+let loadedAt=0;
+async function loadData(){
+ if(live||round)return;
+ live=true;
+ try{
+  const res=await fetch('./weekly.json?t='+Math.floor(Date.now()/300000),{cache:'no-store'});
+  if(!res.ok)throw Error('weekly');
+  const next=await res.json(),first=!data;
+  if(!next.classes||!next.weeks)throw Error('invalid');
+  loadedAt=Date.now();
+  if(!round&&(first||monday()!==week||JSON.stringify(data)!==JSON.stringify(next))){
+   data=next;week=monday();route(first);
+  }
+ }catch{
+  if(!data)el.innerHTML='<div class="empty"><h2>暂时没能载入班级</h2><p>请检查网络，再试一次。</p><button data-act="reload" class="btn">重新加载</button></div>';
+ }finally{live=false;}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(Date.now()-loadedAt>300000||week!==monday()))loadData();});
+window.addEventListener('pageshow',event=>{if(event.persisted)loadData();});
+loadData();

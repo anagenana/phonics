@@ -1,0 +1,922 @@
+{
+  "classes": [
+    {
+      "id": "YQ029",
+      "name": "少儿英语启蒙",
+      "group": "启蒙拼读",
+      "avatar": 0,
+      "phonics": true
+    },
+    {
+      "id": "YQ021",
+      "name": "主题英语启蒙",
+      "group": "启蒙拼读",
+      "avatar": 1,
+      "phonics": true
+    },
+    {
+      "id": "YQ028",
+      "name": "自然拼读",
+      "group": "启蒙拼读",
+      "avatar": 2,
+      "phonics": true
+    },
+    {
+      "id": "YQ014",
+      "name": "绘本阅读",
+      "group": "阅读",
+      "avatar": 3
+    },
+    {
+      "id": "YQ018",
+      "name": "绘本与拼读",
+      "group": "阅读",
+      "avatar": 4,
+      "phonics": true
+    },
+    {
+      "id": "YQ006",
+      "name": "桥梁书阅读",
+      "group": "阅读",
+      "avatar": 5
+    },
+    {
+      "id": "YQ012",
+      "name": "桥梁书精读",
+      "group": "阅读",
+      "avatar": 6
+    },
+    {
+      "id": "YQ025",
+      "name": "桥梁书拓展",
+      "group": "阅读",
+      "avatar": 7
+    },
+    {
+      "id": "YQ002",
+      "name": "章节书阅读",
+      "group": "阅读",
+      "avatar": 8
+    },
+    {
+      "id": "YQ003",
+      "name": "侦探故事阅读",
+      "group": "阅读",
+      "avatar": 9
+    },
+    {
+      "id": "YQ030",
+      "name": "四年级英语",
+      "group": "校内同步",
+      "avatar": 10
+    },
+    {
+      "id": "KET",
+      "name": "A2 备考",
+      "group": "剑桥考试",
+      "avatar": 11
+    },
+    {
+      "id": "PET",
+      "name": "B1 阅读专项",
+      "group": "剑桥考试",
+      "avatar": 12,
+      "special": true
+    },
+    {
+      "id": "ES",
+      "name": "西班牙语启蒙",
+      "group": "西班牙语",
+      "avatar": 13,
+      "special": true
+    }
+  ],
+  "weeks": {
+    "2026-12-28": {
+      "YQ029": {
+        "title": "小猪在哪里？",
+        "kind": "课后任务",
+        "tasks": [
+          [
+            "指读故事",
+            "跟着视频读《Where Is the Pig?》，读到哪个词，手指就点到哪个词。"
+          ],
+          [
+            "完成学习册",
+            "独立完成原学习册第 7、8 页。"
+          ],
+          [
+            "练写三个词",
+            "先写 here，再试着写 there 和 where，看看它们藏着哪几个相同的字母。"
+          ],
+          [
+            "挑几个词读写",
+            "从 log、hop、pop、sit、mix、six、fox、box、hot 中选几个，读准再写，错词核对后遮住重写。"
+          ]
+        ],
+        "game": {
+          "title": "小猫躲猫猫",
+          "items": [
+            [
+              "小猫躲起来了！问“猫在哪里？”填哪个词？___ is the cat?",
+              "Where",
+              "Here",
+              "There",
+              "问东西在哪里，开头用 Where。"
+            ],
+            [
+              "小猫就在你怀里。要说“它在这儿”，怎么填？It is ___.",
+              "here",
+              "there",
+              "where",
+              "here 指你身边的“这儿”。"
+            ],
+            [
+              "你指向远处那棵树，说“它在那儿！” It is ___!",
+              "there",
+              "where",
+              "here",
+              "指着远处说“那儿”，用 there。"
+            ],
+            [
+              "草丛里露出一条尾巴。想问“它是猫吗？”，选哪句？",
+              "Is it a cat?",
+              "It is a cat.",
+              "Where is the cat?",
+              "把 is 移到 it 前面，就能问“它是……吗？”"
+            ],
+            [
+              "原来是狐狸 fox！哪个词和 fox 的中间音一样？",
+              "box",
+              "sit",
+              "cat",
+              "慢慢读 fox 和 box，中间都能听到短音 o。"
+            ]
+          ]
+        }
+      },
+      "YQ028": {
+        "title": "七类音节与字母 y",
+        "kind": "课后任务",
+        "tasks": [
+          [
+            "听示范，指读跟读",
+            "跟视频读 yes、my、happy、play，听一听 y 的不同读法，再读准 Thursday 和 Friday。"
+          ],
+          [
+            "学习册第 7 页",
+            "先独立完成《Why a Raincoat?》，再回到故事找依据，听写也先凭记忆写再核对。"
+          ],
+          [
+            "学习册第 8–10 页",
+            "按课堂要求书写或抄写双音节词，读一读每个词的两个节拍。"
+          ],
+          [
+            "每天独立写一句",
+            "写完大声读一遍，检查大写、空格、标点，再看动词有没有漏掉、和主语是否搭配。"
+          ]
+        ],
+        "game": {
+          "title": "音节小火车",
+          "items": [
+            [
+              "火车有两节车厢，哪个词正好可以分成两个音节？",
+              "robot",
+              "train",
+              "rain",
+              "读 ro 和 bot 时下巴动两次，train 和 rain 都只有一拍。"
+            ],
+            [
+              "给 cap 的末尾加一个不出声的 e，会变成哪个词？",
+              "cape",
+              "camp",
+              "cup",
+              "cap 加 e 变成 cape，a 读字母本身的音。"
+            ],
+            [
+              "车票上印着 rain。哪个词里的 ai 也发长音 a？",
+              "train",
+              "said",
+              "chair",
+              "train 和 rain 押韵，said 和 chair 里的 ai 读音不同。"
+            ],
+            [
+              "列车员喊 my！哪个词末尾的 y 也读同样的音？",
+              "sky",
+              "happy",
+              "play",
+              "my 和 sky 的 y 都读长音 i，play 里的 ay 要一起读。"
+            ],
+            [
+              "周四发车，票上应该印哪个词？",
+              "Thursday",
+              "Friday",
+              "Tuesday",
+              "Thursday 是星期四，下一天才是 Friday。"
+            ]
+          ]
+        }
+      },
+      "YQ014": {
+        "title": "玩具故事里的扩句练习",
+        "kind": "课后任务",
+        "tasks": [
+          [
+            "认读新词单",
+            "先自己试读新词，拿起玩具，从 toy 说到 my new toy，最后说一句“I love my new toy.”"
+          ],
+          [
+            "完成句子订正",
+            "订正课上没改完的句子，检查句首和单独的 I 是否大写、词间有没有空格、句末标点是否合适。"
+          ],
+          [
+            "完成展板三项手工",
+            "做完展板中间三项手工，分清 sight words 和 new words，玩具盒口袋只粘边缘，拿不准的留到下次课。"
+          ]
+        ],
+        "game": {
+          "title": "玩具店拼句子",
+          "items": [
+            [
+              "玩具店要挂上 toy 的好朋友，哪个词也以 oy 结尾？",
+              "joy",
+              "dog",
+              "top",
+              "toy 和 joy 的结尾都是 oy，读一读，听听它们押不押韵。"
+            ],
+            [
+              "给“我的新球”贴标签，选哪张？",
+              "my new ball",
+              "my old ball",
+              "your new ball",
+              "my 是“我的”，new 是“新的”，最后放上 ball。"
+            ],
+            [
+              "把“我喜欢我的新球”说完整。___ love my new ball.",
+              "I",
+              "My",
+              "Me",
+              "说“我喜欢……”用 I love 开头，I 要大写。"
+            ],
+            [
+              "I love my new ball. 每个词拍一下手，要拍几下？",
+              "5",
+              "4",
+              "6",
+              "I、love、my、new、ball，一共五个词。"
+            ],
+            [
+              "想问“我能试试吗？”，句尾放哪个符号？Can I try it",
+              "?",
+              ".",
+              ",",
+              "Can I 开头是在提问，句尾要用问号。"
+            ]
+          ]
+        }
+      },
+      "YQ018": {
+        "title": "心情变化与元音组合",
+        "kind": "课后任务",
+        "tasks": [
+          [
+            "订正听写",
+            "对照原听写纸订正错词，重新写完整每个句子，检查大写、空格和标点。"
+          ],
+          [
+            "八个词各造一句",
+            "用 sad、friend、make、robot、clown、cowboy、need、like 各说一句，写下来再读给自己听。"
+          ],
+          [
+            "每天先读再默写",
+            "大声读故事、词单和自然拼读书，合书后在四线三格本上写日期并默写，换色订正，漏掉的明天再试。"
+          ],
+          [
+            "完成三个大框",
+            "只做指定的三个可书写大框，把 hat、bat、set、mat 按首字母顺序排好贴上，保留需要连接的空白处。"
+          ]
+        ],
+        "game": {
+          "title": "小机器人看心情",
+          "items": [
+            [
+              "机器人出门时开心，回家时仍然开心。哪个词表示“仍然”？",
+              "still",
+              "now",
+              "first",
+              "still 告诉我们，开心的心情一直没变。"
+            ],
+            [
+              "它刚才难过，现在开心了。哪句说出了它现在的心情？",
+              "I am happy now.",
+              "I am sad now.",
+              "I am still sad.",
+              "now 是“现在”，happy 是“开心的”。"
+            ],
+            [
+              "雨停了！哪个词的元音和 rain 里的 ai 发音相同？",
+              "play",
+              "boat",
+              "snow",
+              "rain 的 ai 和 play 的 ay 都读长音 a。"
+            ],
+            [
+              "机器人坐上了小船 boat。哪个词里的 ow 和 boat 里的 oa 同音？",
+              "snow",
+              "cow",
+              "how",
+              "snow 的 ow 和 boat 的 oa 都读长音 o，cow 和 how 读另一个音。"
+            ],
+            [
+              "小船每天都在水上漂。A little boat ___ on the water every day.",
+              "floats",
+              "float",
+              "floating",
+              "一只小船可以用 it 代替，描述它平时的动作要用 floats。"
+            ]
+          ]
+        }
+      },
+      "YQ006": {
+        "title": "读懂故事里的安慰",
+        "kind": "建议复习",
+        "tasks": [
+          [
+            "回看故事结尾",
+            "翻到《The Crazy Cousins》结尾，请孩子找一找 Jack 做了什么，让 Ivy 感觉好一些。"
+          ],
+          [
+            "说说为什么",
+            "借助上次学习册第 21 页的“三个房子”，用自己的话讲一个动作，再说说它为什么能让 Ivy 安心。"
+          ]
+        ],
+        "game": {
+          "title": "沙堡挑战赛",
+          "items": [
+            [
+              "蓝塔比红塔高。The blue tower is ___ than the red one.",
+              "taller",
+              "tallest",
+              "tall",
+              "比较两座塔，看到 than，选 taller。"
+            ],
+            [
+              "三座沙堡里，哪座最大？Which castle is the ___ of the three?",
+              "biggest",
+              "bigger",
+              "big",
+              "三座中选最大的一座，用 the biggest，记得双写 g。"
+            ],
+            [
+              "沙子里有一枚 coin。哪个词里的 oy 和 coin 里的 oi 同音？",
+              "boy",
+              "boat",
+              "boot",
+              "慢读 boy 和 coin，oy 和 oi 在这里发同一个音。"
+            ],
+            [
+              "沙堡门口站着一位 knight。哪个词开头的 k 也不发音？",
+              "know",
+              "kite",
+              "king",
+              "knight 和 know 都以 kn 开头，读的时候直接从 n 开始。"
+            ],
+            [
+              "朋友不小心碰倒了沙堡，红着脸说对不起。哪句话能安慰他？",
+              "We can rebuild it.",
+              "Go away!",
+              "It's all your fault!",
+              "邀请朋友一起重建，能让他知道你愿意和他继续玩。"
+            ]
+          ]
+        }
+      },
+      "KET": {
+        "title": "过去时写作与从句",
+        "kind": "课后任务",
+        "tasks": [
+          [
+            "完成两份练习",
+            "完成《标准版真题一》Test 1 和《倒计时28天》Day 6，这次用标准版，停用青少版。"
+          ],
+          [
+            "整理模拟卷",
+            "整理 Part 3–5，重点自学 Part 3，画出生词、标注中文，用括号和箭头分析从句。"
+          ],
+          [
+            "重写作文",
+            "按批改意见在四线三格纸上重写，圈出时间词，逐句检查过去时、情节完整性和字迹。"
+          ],
+          [
+            "复习与阅读",
+            "复习高频词和错词，用红笔练习标注从句，继续阅读《Calendar Mysteries》。"
+          ]
+        ],
+        "game": {
+          "title": "失物小记者",
+          "items": [
+            [
+              "Yesterday, I ___ a red bag on the bus.",
+              "found",
+              "find",
+              "finding",
+              "Yesterday 提醒你事情已经发生，find 的过去式是 found。"
+            ],
+            [
+              "I spent ten minutes ___ for the owner.",
+              "looking",
+              "looked",
+              "look",
+              "spend time doing something 表示花时间做某事，过去时由 spent 表示。"
+            ],
+            [
+              "The girl ___ lost the bag was at the next stop.",
+              "who",
+              "which",
+              "where",
+              "空格后面说明是哪个女孩，who 指人，在从句中作主语。"
+            ],
+            [
+              "She told me that the bag was a gift. 哪部分说的是她告诉我的内容？",
+              "the bag was a gift",
+              "She told me",
+              "a gift",
+              "that 引出完整的内容，里面有主语 the bag 和动词 was。"
+            ],
+            [
+              "结尾写“她昨天拿回了包，向我道谢”。She got her bag back and ___ me.",
+              "thanked",
+              "thanks",
+              "thank",
+              "拿回和道谢都发生在昨天，got 和 thanked 都用过去式。"
+            ]
+          ]
+        }
+      },
+      "YQ012": {
+        "title": "皱眉背后的线索",
+        "kind": "课后任务",
+        "tasks": [
+          [
+            "订正听写",
+            "换一种颜色订正听写，读一读改过的单词。"
+          ],
+          [
+            "回书里找证据",
+            "重读《The Extra-special Helper》，在练习单上写出皱眉和记录板的线索，分清看到的和猜到的。"
+          ],
+          [
+            "练习造句",
+            "完成练习单上的造句，试着用 ask、sorry for 和 thanks for，每句至少写 5 个单词。"
+          ],
+          [
+            "合书讲故事",
+            "合上书讲一遍故事，家长可以追问“书里哪句话让你这么想？”"
+          ]
+        ],
+        "game": {
+          "title": "失踪的画笔",
+          "items": [
+            [
+              "桌上有个空笔筒，旁边有一滴蓝颜料。哪一条是亲眼看到的？",
+              "笔筒是空的",
+              "画笔被借走了",
+              "画笔掉到地上了",
+              "空笔筒看得见，画笔去了哪里还得找线索。"
+            ],
+            [
+              "同桌皱着眉问“蓝画笔在哪儿？”哪一种说法仍是猜测？",
+              "同桌生气了",
+              "同桌皱了眉",
+              "同桌问起蓝画笔",
+              "皱眉也可能是因为困惑，光看表情还不能确定。"
+            ],
+            [
+              "想向老师求助，补全句子。I can ask my teacher ___ help.",
+              "for",
+              "at",
+              "of",
+              "ask someone for help 表示向某人求助。"
+            ],
+            [
+              "画笔在你的书包里！想为拿错笔道歉，怎么填？Sorry for ___ your brush.",
+              "taking",
+              "take",
+              "took",
+              "sorry for 后面接动作时，用动词的 -ing 形式。"
+            ],
+            [
+              "大家一起找到了笔。Thanks for ___ me find it!",
+              "helping",
+              "help",
+              "helped",
+              "用 Thanks for helping me 表达对帮助的感谢。"
+            ]
+          ]
+        }
+      },
+      "YQ025": {
+        "title": "动物园四站复述与观察卡",
+        "kind": "课后任务",
+        "tasks": [
+          [
+            "沿四站复述",
+            "按大巴、动物园、猴区、隧道的顺序回顾《The Extra-special Helper》，每站说说谁做了什么。"
+          ],
+          [
+            "假期自读动物科普",
+            "参考已发的跟学视频，阅读原学习单第 3 页，找出两种动物的不同之处。"
+          ],
+          [
+            "完成动物观察卡",
+            "选一种动物，在学习单第 4 页分开写它属于哪一类、怎样调节体温。"
+          ],
+          [
+            "带着问题来上课",
+            "写下一个你想问的动物问题，下节课带上问题和观察卡。"
+          ]
+        ],
+        "game": {
+          "title": "动物园找路记",
+          "items": [
+            [
+              "从隧道的一头走到另一头。We walk ___ the tunnel.",
+              "through",
+              "above",
+              "around",
+              "through 表示从内部穿过，比如穿过隧道。"
+            ],
+            [
+              "沿着斑马线走到马路对面。We walk ___ the road.",
+              "across",
+              "along",
+              "under",
+              "across 是从一边到另一边，along 是沿着路走。"
+            ],
+            [
+              "小向导看起来生气了。Our guide looks cross. 这里的 cross 是什么意思？",
+              "生气的",
+              "穿过",
+              "十字形标记",
+              "looks 后面的 cross 描写小向导的神情。"
+            ],
+            [
+              "谁的 -er 表示“更……”？",
+              "younger",
+              "helper",
+              "player",
+              "younger 表示更年轻，helper 和 player 说的是人。"
+            ],
+            [
+              "门关着，所以我们在外面等。The gate was closed, ___ we waited outside.",
+              "so",
+              "because",
+              "or",
+              "门关着是原因，在外面等是结果，用 so 连接。"
+            ]
+          ]
+        }
+      },
+      "YQ021": {
+        "title": "小杯子藏在哪里？",
+        "kind": "建议复习",
+        "tasks": [
+          [
+            "给杯子找位置",
+            "把杯子放进盒子、放到盒盖上、藏到盒子下，每次都问孩子 Where is the cup?"
+          ],
+          [
+            "用英语回答",
+            "轮流说出 in the box、on the box 和 under the box，让家长按你说的位置摆杯子。"
+          ],
+          [
+            "数一数小汽车",
+            "画三辆小汽车，边指边数 one、two、three，再说 three cars。"
+          ]
+        ],
+        "game": {
+          "title": "杯子捉迷藏",
+          "items": [
+            [
+              "小杯子躲进了盒子里。It's ___ the box.",
+              "in",
+              "on",
+              "under",
+              "in 表示在里面，把杯子放进盒子试试。"
+            ],
+            [
+              "小杯子稳稳地放在桌面上。It's ___ the table.",
+              "on",
+              "in",
+              "under",
+              "on 表示在上面。用手轻轻拍一拍桌面吧。"
+            ],
+            [
+              "小杯子藏到椅子正下方了。It's ___ the chair.",
+              "under",
+              "on",
+              "in",
+              "under 表示在下面。弯下腰找一找。"
+            ],
+            [
+              "读指令摆杯子。Put the cup in the bag. 放在哪儿？",
+              "袋子里",
+              "袋子上",
+              "袋子下",
+              "in the bag 就是在袋子里。"
+            ],
+            [
+              "小汽车来接杯子啦！🚗 🚗 🚗 一共几辆？",
+              "three",
+              "two",
+              "one",
+              "指着小汽车一起数，one、two、three！"
+            ]
+          ]
+        }
+      },
+      "YQ003": {
+        "title": "小侦探分清事实和猜测",
+        "kind": "建议复习",
+        "tasks": [
+          [
+            "找出两条线索",
+            "重读《December》第五章，分别说说照片告诉了你什么，还有什么事不能确定。"
+          ],
+          [
+            "用 might 说推测",
+            "试着解释 The puppy might be hers. 里的 might，再用 might 说一个自己的猜想。"
+          ],
+          [
+            "画出故事路线",
+            "读到哪里就把线索画到哪里，读完后再看着海报讲清故事的起因、经过和结果。"
+          ]
+        ],
+        "game": {
+          "title": "阁楼谜案",
+          "items": [
+            [
+              "阁楼传来咚的一声。I heard a thump. 现在能确定什么？",
+              "听到了响声",
+              "猫跳下来了",
+              "窗户被风吹开了",
+              "声音是直接听到的，发出声音的东西还没找到。"
+            ],
+            [
+              "门边有一根羽毛。想说“也许有只鸟在里面”，选哪个词？A bird ___ be inside.",
+              "might",
+              "must",
+              "cannot",
+              "might 表示可能，羽毛还不足以证明里面一定有鸟。"
+            ],
+            [
+              "I found a box next to two books. It was open. 这里的 It 指什么？",
+              "a box",
+              "two books",
+              "I",
+              "It 是单数，这里指前面的一个盒子。"
+            ],
+            [
+              "找线索花了十分钟。It ___ me ten minutes to find the clue.",
+              "took",
+              "spent",
+              "paid",
+              "说一件事花了某人多少时间，可以用 It took me ... to ...。"
+            ],
+            [
+              "换成自己作主语，怎么说？I ___ ten minutes looking for clues.",
+              "spent",
+              "paid",
+              "cost",
+              "人作主语时，用 spent 加时间，再接 looking 这样的 -ing 形式。"
+            ]
+          ]
+        }
+      },
+      "YQ002": {
+        "title": "故事里的计划与反转",
+        "kind": "建议复习",
+        "tasks": [
+          [
+            "读到一个计划就停下",
+            "翻到《Horrid Henry》里的 Nits，选一段已经读过的内容，找出人物最想做成的事。"
+          ],
+          [
+            "找出关键动作",
+            "圈出两个动作词，说说人物为了达成目标做了什么。"
+          ],
+          [
+            "猜猜下一步",
+            "读到计划发生变化的地方，先猜下一步，再往下读几句，看看结果和你想的一样吗。"
+          ]
+        ],
+        "game": {
+          "title": "饼干去哪了",
+          "items": [
+            [
+              "I wanted to save the last cookie for Dad. 故事里的“我”想做什么？",
+              "把饼干留给爸爸",
+              "再烤一盘饼干",
+              "马上吃掉饼干",
+              "save ... for Dad 在这里是为爸爸留着。"
+            ],
+            [
+              "I put it in a tin and closed the lid. 哪个动作发生在前？",
+              "把饼干放进盒里",
+              "盖上盖子",
+              "打开冰箱",
+              "先读到 put it in a tin，接着才是 closed the lid。"
+            ],
+            [
+              "I hid the tin because my dog loved cookies. 为什么藏起盒子？",
+              "小狗爱吃饼干",
+              "盒子太重了",
+              "爸爸不爱吃饼干",
+              "because 后面说出了藏盒子的原因。"
+            ],
+            [
+              "I opened the tin, but it was empty! 哪个词提示事情出乎意料？",
+              "but",
+              "opened",
+              "tin",
+              "but 提醒你，打开盒子后看到的跟预想不同。"
+            ],
+            [
+              "Dad smiled. “Thanks for the cookie! I ate it.” 真相揭晓，谁吃了饼干？",
+              "爸爸",
+              "小狗",
+              "邻居",
+              "这句话是爸爸说的，所以 I ate it 里的 I 指爸爸。"
+            ]
+          ]
+        }
+      },
+      "YQ030": {
+        "title": "四季天气与比较级",
+        "kind": "建议复习",
+        "tasks": [
+          [
+            "当一天小小气象员",
+            "画出两个季节，分别用 It's warm. 或 It's cold. 这样的句子介绍天气。"
+          ],
+          [
+            "比一比两个季节",
+            "给两幅画标上温度，用 warmer than 说说哪个季节更暖和。"
+          ],
+          [
+            "介绍喜欢的活动",
+            "选一个季节，说出自己喜欢做的事，比如 I go swimming in summer. 再换个季节说一句。"
+          ]
+        ],
+        "game": {
+          "title": "四季旅行团",
+          "items": [
+            [
+              "昨天 12°C，今天 20°C。Today is ___ than yesterday.",
+              "warmer",
+              "colder",
+              "warmest",
+              "今天温度更高，两天比较用 warmer。"
+            ],
+            [
+              "两个雪球，一个大一个小。大雪球说“I'm ___ than you!” 选对拼写。",
+              "bigger",
+              "biger",
+              "biggest",
+              "big 变比较级要双写 g，再加 -er。"
+            ],
+            [
+              "想夸春天的花更漂亮。These flowers are ___ than those.",
+              "prettier",
+              "prettyer",
+              "prettiest",
+              "pretty 变比较级时，把 y 改成 i，再加 -er。"
+            ],
+            [
+              "今天比昨天更适合放风筝。Today is ___ than yesterday for flying a kite.",
+              "better",
+              "good",
+              "best",
+              "good 的比较级是 better，两天比较用 better。"
+            ],
+            [
+              "夏天到了，一起去游泳！Let's go ___!",
+              "swimming",
+              "swimmed",
+              "swims",
+              "去游泳说 go swimming，写 swimming 时别漏掉第二个 m。"
+            ]
+          ]
+        }
+      },
+      "PET": {
+        "title": "从原文里找证据",
+        "kind": "建议复习",
+        "tasks": [
+          [
+            "先找证据，再作答",
+            "任选一篇读过的 PET 短文，遮住选项，读一遍后用一句话说出大意。"
+          ],
+          [
+            "配对同义表达",
+            "找一道细节题，圈出关键词，划出原文中意思相同但说法不同的词组。"
+          ]
+        ],
+        "game": {
+          "title": "同义线索侦探",
+          "items": [
+            [
+              "The trip was put off until Friday. What happened?",
+              "It was moved to a later date.",
+              "It was cancelled.",
+              "It started early.",
+              "put off 表示推迟，行程仍然保留。"
+            ],
+            [
+              "The path was wet, so we took the bus instead of walking. Why did we go by bus?",
+              "The path was wet.",
+              "It was cheaper.",
+              "We missed a train.",
+              "so 前面给出了真正的原因。"
+            ],
+            [
+              "Even though the hall was crowded, I found a seat. Which is true?",
+              "There was a place for me.",
+              "I had to stand.",
+              "The hall was empty.",
+              "even though 表示让步，后半句说明找到了座位。"
+            ],
+            [
+              "The shop is a short walk from the park. Which phrase means the same?",
+              "near the park",
+              "inside the park",
+              "far from the park",
+              "a short walk 表示走一小段路就能到。"
+            ],
+            [
+              "I expected a hard race, but it turned out to be quite easy. How was the race?",
+              "Easier than I thought.",
+              "Harder than I thought.",
+              "Just as hard as I thought.",
+              "but 后说的是实际情况。"
+            ]
+          ]
+        }
+      },
+      "ES": {
+        "title": "我想要哪种水果？",
+        "kind": "建议复习",
+        "tasks": [
+          [
+            "水果点单",
+            "指一指家里的水果，用 Quiero una manzana. 或 Quiero un plátano. 点单。"
+          ],
+          [
+            "交换角色",
+            "一个人问 ¿Qué quieres?，另一个人说出自己想要的水果，再交换。"
+          ]
+        ],
+        "game": {
+          "title": "水果小店",
+          "items": [
+            [
+              "你想买一个苹果，怎么说？",
+              "Quiero una manzana.",
+              "Quiero una pera.",
+              "Quiero una naranja.",
+              "manzana 是苹果，una manzana 是一个苹果。"
+            ],
+            [
+              "客人说 Quiero un plátano. 你拿什么？",
+              "一根香蕉",
+              "一个橙子",
+              "一个梨",
+              "plátano 是香蕉。"
+            ],
+            [
+              "你想问对方想要什么，怎么问？",
+              "¿Qué quieres?",
+              "¿Cómo te llamas?",
+              "¿Dónde está?",
+              "¿Qué quieres? 就是“你想要什么？”"
+            ],
+            [
+              "Quiero ___ naranja. 选一个词补全。",
+              "una",
+              "un",
+              "unos",
+              "naranja 在这里是橙子，用 una。"
+            ],
+            [
+              "你想要两个梨，怎么说？",
+              "Quiero dos peras.",
+              "Quiero una pera.",
+              "Quiero dos manzanas.",
+              "dos 表示两个，pera 也要变成复数 peras。"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
